@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795836733656,
+  "lastUpdate": 1795881286895,
   "repoUrl": "https://github.com/Chris-Wolfgang/String-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -1632,6 +1632,102 @@ window.BENCHMARK_DATA = {
             "value": 14.984330038229624,
             "unit": "ns",
             "range": "± 0.14859957750136396"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0424653fbe8f54d13dbec08b86b2257430c46567",
+          "message": "docs(pack): ship a package readme with absolute links and nuget.org-safe badges (#386) (#401)\n\n* docs(pack): ship a package readme with absolute links and nuget.org-safe badges (#386)\n\nThe repository README was packed as the NuGet readme. On nuget.org its eleven\nrelative links are plain text, and the OpenSSF Scorecard badge host is not on\nnuget.org's image allow list. The fleet badge canon keeps the Scorecard badge\nin the repository README, so the package now gets its own short PACKAGE.md:\nwhat it is, install, quick start, method table, links to the docs site and\nrepository, all absolute, badges from img.shields.io only.\n\nPackageReadmeTests (Tests.DocExamples) fails when PACKAGE.md drops a public\nStringExtensions method name, gains a relative link, or an image from another\nhost.\n\nCloses #386\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* test(package-readme): use named groups with ExplicitCapture (MA0023)\n\nInspectCode flagged both regexes in PackageReadmeTests (code-scanning #38,\n#39) for capturing unneeded groups.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-28T10:52:08-05:00",
+          "tree_id": "ff07b8c48a90b2052907b40fff78291ec0271b15",
+          "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/0424653fbe8f54d13dbec08b86b2257430c46567"
+        },
+        "date": 1795881285919,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToTitleCase",
+            "value": 208.30696392059326,
+            "unit": "ns",
+            "range": "± 0.678078328172431"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToCamelCase",
+            "value": 128.35440043608347,
+            "unit": "ns",
+            "range": "± 0.42467982619292083"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToPascalCase",
+            "value": 125.02166537443797,
+            "unit": "ns",
+            "range": "± 0.1757657595243983"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToKebabCase",
+            "value": 128.40574065844217,
+            "unit": "ns",
+            "range": "± 0.4127954154357252"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToSnakeCase",
+            "value": 137.10286374886832,
+            "unit": "ns",
+            "range": "± 0.877542162340494"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Substring_Left",
+            "value": 7.362446988622348,
+            "unit": "ns",
+            "range": "± 0.03053976091444339"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Left",
+            "value": 8.535080005725225,
+            "unit": "ns",
+            "range": "± 0.04085884660095292"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Substring_Right",
+            "value": 7.794516548514366,
+            "unit": "ns",
+            "range": "± 0.03190196700416529"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Right",
+            "value": 9.309005608161291,
+            "unit": "ns",
+            "range": "± 0.053493180012863586"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.Manual_PadLeftPadRight",
+            "value": 44.84295276800791,
+            "unit": "ns",
+            "range": "± 0.13909716829506036"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.PadCenter",
+            "value": 26.962033967177074,
+            "unit": "ns",
+            "range": "± 0.16261106978982934"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.PadCenter_WithChar",
+            "value": 27.915567457675934,
+            "unit": "ns",
+            "range": "± 0.3464766003457846"
           }
         ]
       }
