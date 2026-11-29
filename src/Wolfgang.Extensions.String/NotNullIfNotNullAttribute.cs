@@ -1,4 +1,5 @@
 #if !NETCOREAPP3_0_OR_GREATER && !NETSTANDARD2_1_OR_GREATER
+// ReSharper disable once CheckNamespace -- polyfill; the compiler looks the type up in this exact namespace
 namespace System.Diagnostics.CodeAnalysis;
 
 /// <summary>
@@ -16,6 +17,7 @@ internal sealed class NotNullIfNotNullAttribute : Attribute
 
 
     /// <summary>Gets the associated parameter name.</summary>
+    // ReSharper disable once UnusedAutoPropertyAccessor.Global -- mirrors the BCL attribute's shape
     public string ParameterName { get; }
 }
 #endif
