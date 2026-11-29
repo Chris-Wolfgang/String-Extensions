@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795355401657,
+  "lastUpdate": 1795932581622,
   "repoUrl": "https://github.com/Chris-Wolfgang/String-Extensions",
   "entries": {
     "Mutation score": [
@@ -183,6 +183,33 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/789955bce63a00a5d426f4d3975b00f893a61403"
         },
         "date": 1795355398941,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.String.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "0424653fbe8f54d13dbec08b86b2257430c46567",
+          "message": "docs(pack): ship a package readme with absolute links and nuget.org-safe badges (#386) (#401)\n\n* docs(pack): ship a package readme with absolute links and nuget.org-safe badges (#386)\n\nThe repository README was packed as the NuGet readme. On nuget.org its eleven\nrelative links are plain text, and the OpenSSF Scorecard badge host is not on\nnuget.org's image allow list. The fleet badge canon keeps the Scorecard badge\nin the repository README, so the package now gets its own short PACKAGE.md:\nwhat it is, install, quick start, method table, links to the docs site and\nrepository, all absolute, badges from img.shields.io only.\n\nPackageReadmeTests (Tests.DocExamples) fails when PACKAGE.md drops a public\nStringExtensions method name, gains a relative link, or an image from another\nhost.\n\nCloses #386\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* test(package-readme): use named groups with ExplicitCapture (MA0023)\n\nInspectCode flagged both regexes in PackageReadmeTests (code-scanning #38,\n#39) for capturing unneeded groups.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-28T15:52:08Z",
+          "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/0424653fbe8f54d13dbec08b86b2257430c46567"
+        },
+        "date": 1795932579318,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
