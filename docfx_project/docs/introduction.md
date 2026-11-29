@@ -14,6 +14,8 @@ The package is published on NuGet as [`Wolfgang.Extensions.String`](https://www.
 - Each of the four has an overload that takes a `CaseConversionOptions`: keep punctuation in the words (`Punctuation`), choose what divides words (`Boundaries`), leave acronyms in upper case (`Acronyms`), or supply your own word splitter (`WordSplitter`). A new `CaseConversionOptions` holds the default rules. `SplitWords` returns the words themselves.
 - `ToTitleCase` delegates to `TextInfo.ToTitleCase` of the **current** culture, and leaves words that are entirely upper case unchanged.
 - Every method accepts a `null` string. `Left`, `Right` and the case conversions return `null`, `PadCenter` returns `totalWidth` padding characters, and `SplitWords` returns an empty sequence. `Left`, `Right` and `PadCenter` throw `ArgumentOutOfRangeException` for a negative length or width.
+- Every method counts UTF-16 code units (`char` values), not what is displayed. `Left` and `Right` can split a surrogate pair (such as an emoji) or a letter from its combining mark, and `PadCenter`'s width is not a display width.
+- Invariant casing leaves letters with no invariant mapping, such as `İ` (U+0130) and `ı` (U+0131), unchanged. It follows the runtime's Unicode data, so a few letters (for example Georgian Mtavruli) convert differently on .NET Framework and on .NET.
 
 ## Next steps
 
