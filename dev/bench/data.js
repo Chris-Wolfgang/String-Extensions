@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795881286895,
+  "lastUpdate": 1795971504186,
   "repoUrl": "https://github.com/Chris-Wolfgang/String-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -1728,6 +1728,102 @@ window.BENCHMARK_DATA = {
             "value": 27.915567457675934,
             "unit": "ns",
             "range": "± 0.3464766003457846"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d63f2b53a6d8bbed64b40be0b6da3aedadd64b2a",
+          "message": "feat!: every method accepts null; a null string gives null back (#403)\n\n* docs: fix three stale passages (ADR 0005 status note, Left/Right exceptions, repository layout) (#387)\n\n- ADR 0005: drop the parenthetical that said two gaps were still being fixed\n  under #257; both are fixed on main.\n- README: Left, Right and PadCenter all throw ArgumentOutOfRangeException for\n  a negative length or width, even for a null string in Left/Right.\n- docfx setup.md: list all six test projects, docs/ and changelog/unreleased/.\n\nCloses #387\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* feat!: every method accepts null; a null string gives null back\n\nThe case conversions return null for a null string, PadCenter returns\ntotalWidth padding characters and SplitWords an empty sequence, instead\nof throwing ArgumentNullException. The receivers become string? and the\nstring-returning methods (Left and Right too) carry\n[return: NotNullIfNotNull(nameof(s))], so a non-null input stays\nnon-null for callers. A null CaseConversionOptions and a negative width\nstill throw. ADR 0009 supersedes ADR 0005 (review r4724862048).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* fix: clear the InspectCode findings the null-in-null-out change adds\n\nLeft/Right now carry NotNullIfNotNull, so the examples' `?? \"<null>\"` on\nnon-null strings and the benchmarks' `!` are redundant. The unit tests no\nlonger need `using System;` after the ArgumentNullException tests went.\nThe polyfill attribute keeps its BCL namespace and property, with narrow\nReSharper comments as in ETL-Abstractions' polyfills.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* feat!: PadCenter returns null for a null string\n\nPadCenter was the one string-returning method that did not follow null in,\nnull out: for a null string it built a string of totalWidth padding\ncharacters. It now returns null and carries [return: NotNullIfNotNull], like\nLeft, Right and the case conversions. A negative totalWidth still throws\nArgumentOutOfRangeException first. SplitWords keeps returning an empty\nsequence, which ADR 0009 now records as the one exception (a method that\nreturns a collection returns an empty one, never null).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-29T11:55:45-05:00",
+          "tree_id": "82e6cb611abc6bb6a1da2994a615a678bd062383",
+          "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/d63f2b53a6d8bbed64b40be0b6da3aedadd64b2a"
+        },
+        "date": 1795971503181,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToTitleCase",
+            "value": 221.41806769371033,
+            "unit": "ns",
+            "range": "± 0.6848327059307013"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToCamelCase",
+            "value": 129.03398716449738,
+            "unit": "ns",
+            "range": "± 0.27100639394322684"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToPascalCase",
+            "value": 118.21112243334453,
+            "unit": "ns",
+            "range": "± 0.46395235934480644"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToKebabCase",
+            "value": 147.55388180414835,
+            "unit": "ns",
+            "range": "± 1.5496311498576376"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToSnakeCase",
+            "value": 148.75198213259378,
+            "unit": "ns",
+            "range": "± 0.8025408213833735"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Substring_Left",
+            "value": 7.749406735102336,
+            "unit": "ns",
+            "range": "± 0.11927337676242823"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Left",
+            "value": 8.981820220748583,
+            "unit": "ns",
+            "range": "± 0.006454083058361638"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Substring_Right",
+            "value": 7.400424053271611,
+            "unit": "ns",
+            "range": "± 0.012828197775454896"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Right",
+            "value": 9.841723337769508,
+            "unit": "ns",
+            "range": "± 0.026456144912219696"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.Manual_PadLeftPadRight",
+            "value": 41.30345853169759,
+            "unit": "ns",
+            "range": "± 0.21558657643256582"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.PadCenter",
+            "value": 26.19984768827756,
+            "unit": "ns",
+            "range": "± 0.3066296371161263"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.PadCenter_WithChar",
+            "value": 25.67403996984164,
+            "unit": "ns",
+            "range": "± 0.36320295808449304"
           }
         ]
       }
