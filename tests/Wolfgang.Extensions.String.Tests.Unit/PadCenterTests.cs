@@ -7,11 +7,11 @@ public class PadCenterTests
 {
 
     [Fact]
-    public void PadCenter_string_int_when_passed_null_string_returns_totalWidth_spaces()
+    public void PadCenter_string_int_when_passed_null_string_returns_null()
     {
         string? sut = null;
 
-        Assert.Equal(new string(' ', 10), sut.PadCenter(10));
+        Assert.Null(sut.PadCenter(10));
     }
 
 
@@ -165,11 +165,11 @@ public class PadCenterTests
 
 
     [Fact]
-    public void PadCenter_string_int_char_when_passed_null_string_returns_totalWidth_padding_characters()
+    public void PadCenter_string_int_char_when_passed_null_string_returns_null()
     {
         string? sut = null;
 
-        Assert.Equal("----------", sut.PadCenter(10, '-'));
+        Assert.Null(sut.PadCenter(10, '-'));
     }
 
 

@@ -23,7 +23,7 @@ Throws<ArgumentOutOfRangeException>("Right negative", () => "x".Right(-1));
 Check("PadCenter", string.Equals("Hello".PadCenter(11), "   Hello   ", StringComparison.Ordinal));
 Check("PadCenter uneven", string.Equals("Hello".PadCenter(8, '-'), "-Hello--", StringComparison.Ordinal));
 Check("PadCenter narrower", string.Equals("Hello".PadCenter(3), "Hello", StringComparison.Ordinal));
-Check("PadCenter null", string.Equals(((string?)null).PadCenter(4), "    ", StringComparison.Ordinal));
+Check("PadCenter null", ((string?)null).PadCenter(4) is null);
 Throws<ArgumentOutOfRangeException>("PadCenter negative", () => "x".PadCenter(-1, '*'));
 
 // Case conversions.

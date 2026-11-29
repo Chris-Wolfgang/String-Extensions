@@ -17,7 +17,8 @@ A shipped .NET library, published to NuGet as `Wolfgang.Extensions.String`. It i
   `JoinWords`; tests compare the two paths (ADR 0007).
 - `ToTitleCase` — delegates to `TextInfo.ToTitleCase` of the current culture.
 
-`PadCenter` and the case conversions throw `ArgumentNullException` (parameter `s`) for a null input; `Left`, `Right`
+Every method accepts a null string (ADR 0009): `Left`, `Right`, `PadCenter` and the case conversions return null and
+`SplitWords` returns an empty sequence. A null `CaseConversionOptions` throws `ArgumentNullException`; `Left`, `Right`
 and `PadCenter` throw `ArgumentOutOfRangeException` for a negative length or width.
 
 - **License:** MIT (`LICENSE`, `<PackageLicenseExpression>MIT</PackageLicenseExpression>`).

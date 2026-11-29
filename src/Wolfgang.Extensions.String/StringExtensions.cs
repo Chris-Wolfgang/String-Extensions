@@ -74,8 +74,8 @@ public static class StringExtensions
     /// </param>
     /// <returns>
     /// A new string that is equivalent to <paramref name="s"/>, but center-aligned and padded on both sides with spaces.
-    /// When the padding is uneven, the extra character is placed on the right. When <paramref name="s"/> is
-    /// <see langword="null"/>, a string of <paramref name="totalWidth"/> spaces.
+    /// When the padding is uneven, the extra character is placed on the right. <see langword="null"/> when
+    /// <paramref name="s"/> is <see langword="null"/>.
     /// </returns>
     /// <example>
     /// <code>
@@ -89,7 +89,8 @@ public static class StringExtensions
     /// <exception cref="ArgumentOutOfRangeException">
     /// <paramref name="totalWidth"/> is less than zero.
     /// </exception>
-    public static string PadCenter(this string? s, int totalWidth)
+    [return: NotNullIfNotNull(nameof(s))]
+    public static string? PadCenter(this string? s, int totalWidth)
         => PadCenter(s, totalWidth, ' ');
 
 
@@ -111,8 +112,7 @@ public static class StringExtensions
     /// <returns>
     /// A new string that is equivalent to <paramref name="s"/>, but center-aligned and padded on both sides with the
     /// <paramref name="paddingChar"/> character. When the padding is uneven, the extra character is placed on the right.
-    /// When <paramref name="s"/> is <see langword="null"/>, a string of <paramref name="totalWidth"/>
-    /// <paramref name="paddingChar"/> characters.
+    /// <see langword="null"/> when <paramref name="s"/> is <see langword="null"/>.
     /// </returns>
     /// <example>
     /// <code>
@@ -125,7 +125,8 @@ public static class StringExtensions
     /// <exception cref="ArgumentOutOfRangeException">
     /// <paramref name="totalWidth"/> is less than zero.
     /// </exception>
-    public static string PadCenter(this string? s, int totalWidth, char paddingChar)
+    [return: NotNullIfNotNull(nameof(s))]
+    public static string? PadCenter(this string? s, int totalWidth, char paddingChar)
     {
         if (totalWidth < 0)
         {
@@ -134,7 +135,7 @@ public static class StringExtensions
 
         if (s == null)
         {
-            return new string(paddingChar, totalWidth);
+            return null;
         }
 
         if (totalWidth <= s.Length)

@@ -11,9 +11,8 @@ ADR 0005 made `Left` and `Right` return `null` for a `null` input, while `PadCen
 
 The string receiver of every public method is `string?`.
 
-- **`Left`, `Right` and the case conversions** (`ToCamelCase`, `ToKebabCase`, `ToPascalCase`, `ToSnakeCase`, `ToTitleCase`, with and without `CaseConversionOptions`) return `null` for a `null` input. Their return carries `[return: NotNullIfNotNull(nameof(s))]`, so a caller that passes a non-null string still gets a non-null result, with no new nullable warnings.
-- **`PadCenter`** returns a new string of `totalWidth` padding characters for a `null` input: its contract is a string of the requested width.
-- **`SplitWords`** returns an empty sequence for a `null` input: its contract is a sequence.
+- **`Left`, `Right`, `PadCenter` and the case conversions** (`ToCamelCase`, `ToKebabCase`, `ToPascalCase`, `ToSnakeCase`, `ToTitleCase`, with and without `CaseConversionOptions`) return `null` for a `null` input. Their return carries `[return: NotNullIfNotNull(nameof(s))]`, so a caller that passes a non-null string still gets a non-null result, with no new nullable warnings.
+- **`SplitWords`** returns an empty sequence for a `null` input. It is the one exception to null in, null out: it returns a collection, and the .NET design guidelines say a method that returns a collection returns an empty one, never `null`.
 - **Other arguments keep their checks.** A `null` `CaseConversionOptions` still throws `ArgumentNullException`, even when the string is `null`. A negative length or width still throws `ArgumentOutOfRangeException`, and the width is checked before the `null` test.
 
 net462 and netstandard2.0 do not ship `NotNullIfNotNullAttribute`, so the library declares an internal copy for those two targets.
@@ -21,4 +20,4 @@ net462 and netstandard2.0 do not ship `NotNullIfNotNullAttribute`, so the librar
 ## Consequences
 
 - One rule covers the whole library: a maybe-null value goes through any method without a guard.
-- This is a behaviour change from 0.2.0. A caller who relied on `ArgumentNullException` to catch a missing value now gets `null`, or the padded string or empty sequence described above. The public signatures change only in nullability, so the change is not binary-breaking.
+- This is a behaviour change from 0.2.0. A caller who relied on `ArgumentNullException` to catch a missing value now gets `null`, or an empty sequence from `SplitWords`. The public signatures change only in nullability, so the change is not binary-breaking.
