@@ -51,7 +51,7 @@ Console.WriteLine(input.ToTitleCase());   // "User Login Count"
 | `ToCamelCase` / `ToKebabCase` / `ToPascalCase` / `ToSnakeCase(this string, CaseConversionOptions)` | `string` | The same conversion with the word rules taken from the options. |
 | `SplitWords(this string)` / `SplitWords(this string, CaseConversionOptions)` | `IEnumerable<string>` | The words of the string by the rules the conversions use. |
 
-`Left`, `Right` and `PadCenter` throw `ArgumentOutOfRangeException` for a negative length or width. `PadCenter` and the `ToXxxCase` methods throw `ArgumentNullException` for a `null` input.
+Every method accepts a `null` string: `Left`, `Right`, `PadCenter` and the `ToXxxCase` methods return `null`, and `SplitWords` returns an empty sequence. `Left`, `Right` and `PadCenter` throw `ArgumentOutOfRangeException` for a negative length or width, and a `null` `CaseConversionOptions` throws `ArgumentNullException`.
 
 ## Learn more
 

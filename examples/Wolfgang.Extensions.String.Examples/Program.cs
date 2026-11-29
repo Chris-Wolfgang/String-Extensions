@@ -32,25 +32,25 @@ internal static class Program
         var s = "A sample string for processing";
         Console.WriteLine($"\tTest string: \"{s}\".\n");
 
-        Console.WriteLine($"\t\tLeft(10): \"{s.Left(10) ?? "<null>"}\"");
+        Console.WriteLine($"\t\tLeft(10): \"{s.Left(10)}\"");
 
-        Console.WriteLine($"\t\tLeft(30): \"{s.Left(30) ?? "<null>"}\"");
+        Console.WriteLine($"\t\tLeft(30): \"{s.Left(30)}\"");
 
-        Console.WriteLine($"\t\tLeft(0):  \"{s.Left(0) ?? "<null>"}\"");
-        Console.WriteLine($"\t\tRight(10): \"{s.Right(10) ?? "<null>"}\"");
+        Console.WriteLine($"\t\tLeft(0):  \"{s.Left(0)}\"");
+        Console.WriteLine($"\t\tRight(10): \"{s.Right(10)}\"");
 
-        Console.WriteLine($"\t\tRight(30): \"{s.Right(30) ?? "<null>"}\"");
+        Console.WriteLine($"\t\tRight(30): \"{s.Right(30)}\"");
 
-        Console.WriteLine($"\t\tRight(0):  \"{s.Right(0) ?? "<null>"}\"");
+        Console.WriteLine($"\t\tRight(0):  \"{s.Right(0)}\"");
 
         Console.WriteLine("\n");
 
         s = "";
         Console.WriteLine("\tTest with blank string \"\".\n");
 
-        Console.WriteLine($"\t\tLeft(10): \"{s.Left(10) ?? "<null>"}\"");
+        Console.WriteLine($"\t\tLeft(10): \"{s.Left(10)}\"");
 
-        Console.WriteLine($"\t\tRight(10): \"{s.Right(10) ?? "<null>"}\"");
+        Console.WriteLine($"\t\tRight(10): \"{s.Right(10)}\"");
         Console.WriteLine("\n");
 
 

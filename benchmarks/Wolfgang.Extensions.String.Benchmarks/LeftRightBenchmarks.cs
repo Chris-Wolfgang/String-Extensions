@@ -24,11 +24,11 @@ public class LeftRightBenchmarks
     public string Substring_Left() => _input.Substring(0, Length);
 
     [Benchmark]
-    public string Left() => _input.Left(Length)!;
+    public string Left() => _input.Left(Length);
 
     [Benchmark]
     public string Substring_Right() => _input.Substring(_input.Length - Length, Length);
 
     [Benchmark]
-    public string Right() => _input.Right(Length)!;
+    public string Right() => _input.Right(Length);
 }
