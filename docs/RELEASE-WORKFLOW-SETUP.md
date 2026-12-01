@@ -56,12 +56,12 @@ Ensure the following settings are enabled:
   - "Security Scan (DevSkim)"
   - "Security Scan (CodeQL) (csharp)"
   - "Secrets Scan (gitleaks)"
-  - Also meant to be required, and run on every PR to `main`, but not in this repository's ruleset yet (add each once it has a green run on `main`, with `Add-RequiredCheck.ps1`; tracked in #366 and #149):
-    - "Changelog Fragment Check" (`pr.yaml`)
-    - "Stage 4: Linux ARM64 Tests" and "Stage 5: Windows ARM64 Tests" (`pr.yaml`)
-    - "AOT smoke (linux-x64)" and "AOT smoke (linux-arm64)" (`aot-smoke.yaml`)
-    - "Reproducible build" (`reproducible-build.yaml`)
-    - "ReSharper InspectCode" (`pr.yaml`, #149)
+  - "ReSharper InspectCode" (`pr.yaml`)
+  - "Changelog Fragment Check" (`pr.yaml`)
+  - "Stage 4: Linux ARM64 Tests" and "Stage 5: Windows ARM64 Tests" (`pr.yaml`)
+  - "AOT smoke (linux-x64)" and "AOT smoke (linux-arm64)" (`aot-smoke.yaml`)
+  - "Reproducible build" (`reproducible-build.yaml`)
+  - Also meant to be required, and run on every PR to `main`, but not in this repository's ruleset yet (add it once it has a green run on `main`, with `Add-RequiredCheck.ps1`):
     - "actionlint" (`actions-audit.yaml`; not path-filtered, so it can be required)
 - ✅ **Require conversation resolution before merging**
 - ✅ **Block force pushes** and **Restrict deletions**
