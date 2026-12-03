@@ -65,7 +65,7 @@
 	<!-- .NET 8.0 - 10.0: runner 3.x runs xunit v2 tests too, so this slot takes the current runner, uncapped -->
 	<ItemGroup Condition="'$(TargetFramework)' == 'net8.0' or '$(TargetFramework)' == 'net9.0' or '$(TargetFramework)' == 'net10.0'">
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
-		<PackageReference Include="xunit.runner.visualstudio" Version="3.0.1">
+		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
