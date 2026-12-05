@@ -81,7 +81,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Wolfgang.Extensions.String.Tests.Aot/Wolfgang.Extensions.String.Tests.Aot.csproj" />
-    <Project Path="tests/Wolfgang.Extensions.String.Tests.AotSmoke/Wolfgang.Extensions.String.Tests.AotSmoke.csproj" />
     <Project Path="tests/Wolfgang.Extensions.String.Tests.DocExamples/Wolfgang.Extensions.String.Tests.DocExamples.csproj" />
     <Project Path="tests/Wolfgang.Extensions.String.Tests.Fuzz/Wolfgang.Extensions.String.Tests.Fuzz.csproj" />
     <Project Path="tests/Wolfgang.Extensions.String.Tests.Snapshots/Wolfgang.Extensions.String.Tests.Snapshots.csproj" />
