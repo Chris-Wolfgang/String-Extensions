@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795932581622,
+  "lastUpdate": 1796537340019,
   "repoUrl": "https://github.com/Chris-Wolfgang/String-Extensions",
   "entries": {
     "Mutation score": [
@@ -210,6 +210,33 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/0424653fbe8f54d13dbec08b86b2257430c46567"
         },
         "date": 1795932579318,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.String.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "69c9e8a83d1d0e7c466169922c9177709ebc3d97",
+          "message": "test(aot): delete the AotSmoke harness; Tests.Aot covers it (#410)\n\nStep 3 of the approved Tests.Aot conversion plan (Group 1): remove the\nhand-written tests/Wolfgang.Extensions.String.Tests.AotSmoke console\nconsumer, its .slnx entry and its row in docs/setup.md. aot-smoke.yaml\npublishes every PublishAot project, so Tests.Aot (the unit suite built as\na Native AOT executable) is now the only harness; check names unchanged.\n\nRefs Chris-Wolfgang/IEquatable-Extensions#158\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-05T21:26:01Z",
+          "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/69c9e8a83d1d0e7c466169922c9177709ebc3d97"
+        },
+        "date": 1796537337619,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
