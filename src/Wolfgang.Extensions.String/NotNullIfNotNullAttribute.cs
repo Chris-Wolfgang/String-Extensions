@@ -1,5 +1,9 @@
+// Polyfill: the compiler looks the type up in this exact namespace, and the property mirrors the
+// BCL attribute's shape. File-wide disables (outside the #if) instead of "disable once" comments,
+// which InspectCode honoured on some runs and not on others (#412).
+// ReSharper disable CheckNamespace
+// ReSharper disable UnusedAutoPropertyAccessor.Global
 #if !NETCOREAPP3_0_OR_GREATER && !NETSTANDARD2_1_OR_GREATER
-// ReSharper disable once CheckNamespace -- polyfill; the compiler looks the type up in this exact namespace
 namespace System.Diagnostics.CodeAnalysis;
 
 /// <summary>
@@ -17,7 +21,6 @@ internal sealed class NotNullIfNotNullAttribute : Attribute
 
 
     /// <summary>Gets the associated parameter name.</summary>
-    // ReSharper disable once UnusedAutoPropertyAccessor.Global -- mirrors the BCL attribute's shape
     public string ParameterName { get; }
 }
 #endif
