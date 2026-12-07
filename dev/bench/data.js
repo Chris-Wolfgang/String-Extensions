@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796657720003,
+  "lastUpdate": 1796661990828,
   "repoUrl": "https://github.com/Chris-Wolfgang/String-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -1920,6 +1920,102 @@ window.BENCHMARK_DATA = {
             "value": 18.5330730676651,
             "unit": "ns",
             "range": "± 0.3537175035855258"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3b309ab2ccce487b5ceb593bcb3acf01d0fb4db2",
+          "message": "release: v0.3.0 (#414)\n\nMINOR bump from v0.2.0 under the 0.x release policy (any v0.* repo gets\n0.(m+1).0). The cycle carries one breaking change, #403 (every method\naccepts null; a null string gives null back), which is noted under\nBreaking changes in the CHANGELOG. Assembles the changelog fragments,\nfolds PublicAPI.Unshipped into Shipped, and adds the 0.2.0/0.3.0\ncompare links. AssemblyVersion stays pinned at 1.0.0.0;\nPackageValidationBaselineVersion stays 0.2.0.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T11:43:54-05:00",
+          "tree_id": "a03719c69568107ba2774b09d03f448e28e3cacd",
+          "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/3b309ab2ccce487b5ceb593bcb3acf01d0fb4db2"
+        },
+        "date": 1796661990110,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToTitleCase",
+            "value": 211.27596859137216,
+            "unit": "ns",
+            "range": "± 2.392243845319577"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToCamelCase",
+            "value": 116.39841190973918,
+            "unit": "ns",
+            "range": "± 2.366228378794534"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToPascalCase",
+            "value": 113.33429129918416,
+            "unit": "ns",
+            "range": "± 0.6996818393232674"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToKebabCase",
+            "value": 122.86632176240285,
+            "unit": "ns",
+            "range": "± 0.37740354359981876"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToSnakeCase",
+            "value": 108.99733006954193,
+            "unit": "ns",
+            "range": "± 1.6178221916127828"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Substring_Left",
+            "value": 6.684952487548192,
+            "unit": "ns",
+            "range": "± 0.40031553881629767"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Left",
+            "value": 8.141686717669169,
+            "unit": "ns",
+            "range": "± 0.27409542921409985"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Substring_Right",
+            "value": 6.989621341228485,
+            "unit": "ns",
+            "range": "± 0.11846296157517908"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Right",
+            "value": 9.259499604503313,
+            "unit": "ns",
+            "range": "± 0.4460990286561597"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.Manual_PadLeftPadRight",
+            "value": 25.831450283527374,
+            "unit": "ns",
+            "range": "± 0.39150756894436106"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.PadCenter",
+            "value": 15.537847499052683,
+            "unit": "ns",
+            "range": "± 0.277025127944106"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.PadCenter_WithChar",
+            "value": 14.871045837799707,
+            "unit": "ns",
+            "range": "± 0.08241071503599841"
           }
         ]
       }
