@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Getting Started | Wolfgang.Extensions.String </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Getting Started | Wolfgang.Extensions.String ">
+    
+    
+      <link rel="shortcut icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Wolfgang.Extensions.String">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        <div class="article row grid">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="getting-started">Getting Started</h1>
+
+<h2 id="install">Install</h2>
+<pre><code class="lang-bash">dotnet add package Wolfgang.Extensions.String
+</code></pre>
+<p>Or from the Package Manager Console:</p>
+<pre><code class="lang-powershell">Install-Package Wolfgang.Extensions.String
+</code></pre>
+<p>In Visual Studio, search for <code>Wolfgang.Extensions.String</code> in <strong>Manage NuGet Packages</strong>.</p>
+<h2 id="use">Use</h2>
+<p>Add the namespace, then call the methods on any <code>string</code>:</p>
+<pre><code class="lang-csharp">using Wolfgang.Extensions.String;
+
+// Substring helpers (null-tolerant, length-clamped)
+&quot;A sample string&quot;.Left(8);    // &quot;A sample&quot;
+&quot;Hello&quot;.Left(10);             // &quot;Hello&quot;
+&quot;Hello&quot;.Left(0);              // &quot;&quot;
+&quot;A sample string&quot;.Right(6);   // &quot;string&quot;
+
+// Center padding
+&quot;Hello&quot;.PadCenter(11);        // &quot;   Hello   &quot;
+&quot;Hello&quot;.PadCenter(11, '-');   // &quot;---Hello---&quot;
+&quot;Hello&quot;.PadCenter(3);         // &quot;Hello&quot; (already wide enough: the same instance)
+
+// Case conversions
+&quot;A sample string for processing&quot;.ToCamelCase();   // &quot;aSampleStringForProcessing&quot;
+&quot;A sample string for processing&quot;.ToKebabCase();   // &quot;a-sample-string-for-processing&quot;
+&quot;A sample string for processing&quot;.ToPascalCase();  // &quot;ASampleStringForProcessing&quot;
+&quot;A sample string for processing&quot;.ToSnakeCase();   // &quot;a_sample_string_for_processing&quot;
+&quot;a sample string for processing&quot;.ToTitleCase();   // &quot;A Sample String For Processing&quot;
+
+// Case conversions with your own word rules
+var keep = new CaseConversionOptions { Punctuation = PunctuationHandling.Keep };
+&quot;Hello, World!&quot;.ToSnakeCase(keep);                // &quot;hello,_world!&quot;
+
+var acronyms = new CaseConversionOptions { Acronyms = AcronymHandling.Preserve };
+&quot;SKUCode&quot;.ToPascalCase(acronyms);                 // &quot;SKUCode&quot;
+
+// The words themselves
+&quot;SKUCode for user_login!&quot;.SplitWords();           // &quot;SKU&quot;, &quot;Code&quot;, &quot;for&quot;, &quot;user&quot;, &quot;login&quot;
+</code></pre>
+<h2 id="supported-frameworks">Supported frameworks</h2>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.NET Framework</td>
+<td>4.6.2 and later</td>
+</tr>
+<tr>
+<td>.NET Standard</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>.NET</td>
+<td>8.0, 10.0</td>
+</tr>
+</tbody>
+</table>
+<p>On .NET 8 and later the package has no dependencies. On .NET Framework and .NET Standard 2.0 it depends on <code>System.Memory</code>.</p>
+<h2 id="where-to-next">Where to next</h2>
+<ul>
+<li>The <a class="xref" href="../api/Wolfgang.Extensions.String.StringExtensions.html">API Reference</a> documents every overload, its exceptions and an example.</li>
+<li>The <a href="https://github.com/Chris-Wolfgang/String-Extensions/tree/main/examples">examples project</a> is a runnable console app.</li>
+</ul>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/docfx_project/docs/getting-started.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Made with DocFX <script>(function(){var r='/';if(window.location.hostname.endsWith('.github.io')){var s=window.location.pathname.split('/').filter(Boolean);if(s.length)r='/'+s[0]+'/';}var t=document.createElement('script');t.src=r+'public/version-picker.js';t.async=true;document.head.appendChild(t);})();</script>
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

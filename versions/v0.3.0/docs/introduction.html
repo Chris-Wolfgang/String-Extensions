@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Introduction | Wolfgang.Extensions.String </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Introduction | Wolfgang.Extensions.String ">
+    
+    
+      <link rel="shortcut icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../logo.svg" alt="Wolfgang.Extensions.String">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        <div class="article row grid">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="introduction">Introduction</h1>
+
+<p><strong>Wolfgang.Extensions.String</strong> is a small library of extension methods for <code>string</code>:</p>
+<ul>
+<li><strong>Substring helpers:</strong> <code>Left</code> and <code>Right</code> return the first or last N characters. They clamp the length (a string shorter than N is returned unchanged) and return <code>null</code> for a <code>null</code> input.</li>
+<li><strong>Center padding:</strong> <code>PadCenter</code> centers a string within a total width, padding both sides with spaces or a character you choose. When the padding is uneven, the extra character goes on the right.</li>
+<li><strong>Case conversions:</strong> <code>ToCamelCase</code>, <code>ToKebabCase</code>, <code>ToPascalCase</code>, <code>ToSnakeCase</code> and <code>ToTitleCase</code>.</li>
+</ul>
+<p>The package is published on NuGet as <a href="https://www.nuget.org/packages/Wolfgang.Extensions.String"><code>Wolfgang.Extensions.String</code></a> and targets .NET Framework 4.6.2, .NET Standard 2.0, .NET 8.0 and .NET 10.0.</p>
+<h2 id="behaviour-worth-knowing">Behaviour worth knowing</h2>
+<ul>
+<li><code>ToCamelCase</code>, <code>ToKebabCase</code>, <code>ToPascalCase</code> and <code>ToSnakeCase</code> split the string into words by one shared rule and differ only in casing and in what goes between the words. A word is a run of letters and digits; every other character (white space, punctuation, symbols, control characters, <code>_</code> and <code>-</code>) ends the word and is left out, except an apostrophe, which is removed without ending the word. A word also starts at a case boundary inside an identifier, so <code>&quot;SKUCode&quot;.ToSnakeCase()</code> is <code>sku_code</code>, <code>&quot;Line2Qty&quot;</code> is <code>line2_qty</code> and <code>&quot;user_login_count&quot;.ToPascalCase()</code> is <code>UserLoginCount</code>. They use invariant casing, so the result does not depend on the current culture.</li>
+<li>Each of the four has an overload that takes a <code>CaseConversionOptions</code>: keep punctuation in the words (<code>Punctuation</code>), choose what divides words (<code>Boundaries</code>), leave acronyms in upper case (<code>Acronyms</code>), or supply your own word splitter (<code>WordSplitter</code>). A new <code>CaseConversionOptions</code> holds the default rules. <code>SplitWords</code> returns the words themselves.</li>
+<li><code>ToTitleCase</code> delegates to <code>TextInfo.ToTitleCase</code> of the <strong>current</strong> culture, and leaves words that are entirely upper case unchanged.</li>
+<li>Every method accepts a <code>null</code> string. <code>Left</code>, <code>Right</code>, <code>PadCenter</code> and the case conversions return <code>null</code>, and <code>SplitWords</code> returns an empty sequence. <code>Left</code>, <code>Right</code> and <code>PadCenter</code> throw <code>ArgumentOutOfRangeException</code> for a negative length or width.</li>
+<li>Every method counts UTF-16 code units (<code>char</code> values), not what is displayed. <code>Left</code> and <code>Right</code> can split a surrogate pair (such as an emoji) or a letter from its combining mark, and <code>PadCenter</code>'s width is not a display width.</li>
+<li>Invariant casing leaves letters with no invariant mapping, such as <code>İ</code> (U+0130) and <code>ı</code> (U+0131), unchanged. It follows the runtime's Unicode data, so a few letters (for example Georgian Mtavruli) convert differently on .NET Framework and on .NET.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="getting-started.html">Getting Started</a>: install the package and call each method.</li>
+<li><a href="setup.html">Building from source</a>: build, test and contribute.</li>
+<li><a class="xref" href="../api/Wolfgang.Extensions.String.StringExtensions.html">API Reference</a>: every member, generated from the XML doc comments.</li>
+</ul>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/docfx_project/docs/introduction.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Made with DocFX <script>(function(){var r='/';if(window.location.hostname.endsWith('.github.io')){var s=window.location.pathname.split('/').filter(Boolean);if(s.length)r='/'+s[0]+'/';}var t=document.createElement('script');t.src=r+'public/version-picker.js';t.async=true;document.head.appendChild(t);})();</script>
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

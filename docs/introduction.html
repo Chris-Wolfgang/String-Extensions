@@ -84,7 +84,9 @@
 <li><code>ToCamelCase</code>, <code>ToKebabCase</code>, <code>ToPascalCase</code> and <code>ToSnakeCase</code> split the string into words by one shared rule and differ only in casing and in what goes between the words. A word is a run of letters and digits; every other character (white space, punctuation, symbols, control characters, <code>_</code> and <code>-</code>) ends the word and is left out, except an apostrophe, which is removed without ending the word. A word also starts at a case boundary inside an identifier, so <code>&quot;SKUCode&quot;.ToSnakeCase()</code> is <code>sku_code</code>, <code>&quot;Line2Qty&quot;</code> is <code>line2_qty</code> and <code>&quot;user_login_count&quot;.ToPascalCase()</code> is <code>UserLoginCount</code>. They use invariant casing, so the result does not depend on the current culture.</li>
 <li>Each of the four has an overload that takes a <code>CaseConversionOptions</code>: keep punctuation in the words (<code>Punctuation</code>), choose what divides words (<code>Boundaries</code>), leave acronyms in upper case (<code>Acronyms</code>), or supply your own word splitter (<code>WordSplitter</code>). A new <code>CaseConversionOptions</code> holds the default rules. <code>SplitWords</code> returns the words themselves.</li>
 <li><code>ToTitleCase</code> delegates to <code>TextInfo.ToTitleCase</code> of the <strong>current</strong> culture, and leaves words that are entirely upper case unchanged.</li>
-<li><code>PadCenter</code> and the case conversions throw <code>ArgumentNullException</code> for a <code>null</code> input. <code>Left</code>, <code>Right</code> and <code>PadCenter</code> throw <code>ArgumentOutOfRangeException</code> for a negative length or width.</li>
+<li>Every method accepts a <code>null</code> string. <code>Left</code>, <code>Right</code>, <code>PadCenter</code> and the case conversions return <code>null</code>, and <code>SplitWords</code> returns an empty sequence. <code>Left</code>, <code>Right</code> and <code>PadCenter</code> throw <code>ArgumentOutOfRangeException</code> for a negative length or width.</li>
+<li>Every method counts UTF-16 code units (<code>char</code> values), not what is displayed. <code>Left</code> and <code>Right</code> can split a surrogate pair (such as an emoji) or a letter from its combining mark, and <code>PadCenter</code>'s width is not a display width.</li>
+<li>Invariant casing leaves letters with no invariant mapping, such as <code>İ</code> (U+0130) and <code>ı</code> (U+0131), unchanged. It follows the runtime's Unicode data, so a few letters (for example Georgian Mtavruli) convert differently on .NET Framework and on .NET.</li>
 </ul>
 <h2 id="next-steps">Next steps</h2>
 <ul>
@@ -101,7 +103,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/docfx_project/docs/introduction.md/#L1" class="contribution-link">Edit this page</a>
+                    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/docfx_project/docs/introduction.md/#L1" class="contribution-link">Edit this page</a>
                   </li>
                 </ul>
               </div>

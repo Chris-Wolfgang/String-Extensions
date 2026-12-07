@@ -92,7 +92,23 @@
 </tr>
 <tr>
 <td><code>tests/Wolfgang.Extensions.String.Tests.Unit/</code></td>
-<td>xUnit tests</td>
+<td>xUnit unit tests, run on every target framework</td>
+</tr>
+<tr>
+<td><code>tests/Wolfgang.Extensions.String.Tests.DocExamples/</code></td>
+<td>Compiles every code example in the XML doc comments against the library, so the examples cannot rot</td>
+</tr>
+<tr>
+<td><code>tests/Wolfgang.Extensions.String.Tests.Fuzz/</code></td>
+<td>FsCheck property tests against an independent oracle; a change to a method's output must change the oracle too</td>
+</tr>
+<tr>
+<td><code>tests/Wolfgang.Extensions.String.Tests.Snapshots/</code></td>
+<td>Verify snapshot tests; a change to a method's output must update the <code>.verified</code> files</td>
+</tr>
+<tr>
+<td><code>tests/Wolfgang.Extensions.String.Tests.Aot/</code></td>
+<td>The unit tests built as a Native AOT executable (xunit.v3.aot; not a <code>dotnet test</code> project)</td>
 </tr>
 <tr>
 <td><code>benchmarks/Wolfgang.Extensions.String.Benchmarks/</code></td>
@@ -105,6 +121,14 @@
 <tr>
 <td><code>docfx_project/</code></td>
 <td>This documentation site</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>Maintainer documentation and the architecture decision records (<code>docs/adr/</code>)</td>
+</tr>
+<tr>
+<td><code>changelog/unreleased/</code></td>
+<td>Changelog fragments, one per pull request that changes <code>src/</code></td>
 </tr>
 </tbody>
 </table>
@@ -140,7 +164,7 @@ dotnet docfx docfx_project/docfx.json --serve
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/docfx_project/docs/setup.md/#L1" class="contribution-link">Edit this page</a>
+                    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/docfx_project/docs/setup.md/#L1" class="contribution-link">Edit this page</a>
                   </li>
                 </ul>
               </div>

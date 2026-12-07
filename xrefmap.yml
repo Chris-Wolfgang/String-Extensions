@@ -124,22 +124,22 @@ references:
   fullName: Wolfgang.Extensions.String.StringExtensions.Left
   nameWithType: StringExtensions.Left
 - uid: Wolfgang.Extensions.String.StringExtensions.PadCenter(System.String,System.Int32)
-  name: PadCenter(string, int)
+  name: PadCenter(string?, int)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.PadCenter(System.String,System.Int32)
   name.vb: PadCenter(String, Integer)
-  fullName: Wolfgang.Extensions.String.StringExtensions.PadCenter(string, int)
+  fullName: Wolfgang.Extensions.String.StringExtensions.PadCenter(string?, int)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.PadCenter(String, Integer)
-  nameWithType: StringExtensions.PadCenter(string, int)
+  nameWithType: StringExtensions.PadCenter(string?, int)
   nameWithType.vb: StringExtensions.PadCenter(String, Integer)
 - uid: Wolfgang.Extensions.String.StringExtensions.PadCenter(System.String,System.Int32,System.Char)
-  name: PadCenter(string, int, char)
+  name: PadCenter(string?, int, char)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32_System_Char_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.PadCenter(System.String,System.Int32,System.Char)
   name.vb: PadCenter(String, Integer, Char)
-  fullName: Wolfgang.Extensions.String.StringExtensions.PadCenter(string, int, char)
+  fullName: Wolfgang.Extensions.String.StringExtensions.PadCenter(string?, int, char)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.PadCenter(String, Integer, Char)
-  nameWithType: StringExtensions.PadCenter(string, int, char)
+  nameWithType: StringExtensions.PadCenter(string?, int, char)
   nameWithType.vb: StringExtensions.PadCenter(String, Integer, Char)
 - uid: Wolfgang.Extensions.String.StringExtensions.PadCenter*
   name: PadCenter
@@ -165,22 +165,22 @@ references:
   fullName: Wolfgang.Extensions.String.StringExtensions.Right
   nameWithType: StringExtensions.Right
 - uid: Wolfgang.Extensions.String.StringExtensions.SplitWords(System.String)
-  name: SplitWords(string)
+  name: SplitWords(string?)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_SplitWords_System_String_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.SplitWords(System.String)
   name.vb: SplitWords(String)
-  fullName: Wolfgang.Extensions.String.StringExtensions.SplitWords(string)
+  fullName: Wolfgang.Extensions.String.StringExtensions.SplitWords(string?)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.SplitWords(String)
-  nameWithType: StringExtensions.SplitWords(string)
+  nameWithType: StringExtensions.SplitWords(string?)
   nameWithType.vb: StringExtensions.SplitWords(String)
 - uid: Wolfgang.Extensions.String.StringExtensions.SplitWords(System.String,Wolfgang.Extensions.String.CaseConversionOptions)
-  name: SplitWords(string, CaseConversionOptions)
+  name: SplitWords(string?, CaseConversionOptions)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_SplitWords_System_String_Wolfgang_Extensions_String_CaseConversionOptions_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.SplitWords(System.String,Wolfgang.Extensions.String.CaseConversionOptions)
   name.vb: SplitWords(String, CaseConversionOptions)
-  fullName: Wolfgang.Extensions.String.StringExtensions.SplitWords(string, Wolfgang.Extensions.String.CaseConversionOptions)
+  fullName: Wolfgang.Extensions.String.StringExtensions.SplitWords(string?, Wolfgang.Extensions.String.CaseConversionOptions)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.SplitWords(String, Wolfgang.Extensions.String.CaseConversionOptions)
-  nameWithType: StringExtensions.SplitWords(string, CaseConversionOptions)
+  nameWithType: StringExtensions.SplitWords(string?, CaseConversionOptions)
   nameWithType.vb: StringExtensions.SplitWords(String, CaseConversionOptions)
 - uid: Wolfgang.Extensions.String.StringExtensions.SplitWords*
   name: SplitWords
@@ -190,22 +190,22 @@ references:
   fullName: Wolfgang.Extensions.String.StringExtensions.SplitWords
   nameWithType: StringExtensions.SplitWords
 - uid: Wolfgang.Extensions.String.StringExtensions.ToCamelCase(System.String)
-  name: ToCamelCase(string)
+  name: ToCamelCase(string?)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.ToCamelCase(System.String)
   name.vb: ToCamelCase(String)
-  fullName: Wolfgang.Extensions.String.StringExtensions.ToCamelCase(string)
+  fullName: Wolfgang.Extensions.String.StringExtensions.ToCamelCase(string?)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.ToCamelCase(String)
-  nameWithType: StringExtensions.ToCamelCase(string)
+  nameWithType: StringExtensions.ToCamelCase(string?)
   nameWithType.vb: StringExtensions.ToCamelCase(String)
 - uid: Wolfgang.Extensions.String.StringExtensions.ToCamelCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)
-  name: ToCamelCase(string, CaseConversionOptions)
+  name: ToCamelCase(string?, CaseConversionOptions)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.ToCamelCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)
   name.vb: ToCamelCase(String, CaseConversionOptions)
-  fullName: Wolfgang.Extensions.String.StringExtensions.ToCamelCase(string, Wolfgang.Extensions.String.CaseConversionOptions)
+  fullName: Wolfgang.Extensions.String.StringExtensions.ToCamelCase(string?, Wolfgang.Extensions.String.CaseConversionOptions)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.ToCamelCase(String, Wolfgang.Extensions.String.CaseConversionOptions)
-  nameWithType: StringExtensions.ToCamelCase(string, CaseConversionOptions)
+  nameWithType: StringExtensions.ToCamelCase(string?, CaseConversionOptions)
   nameWithType.vb: StringExtensions.ToCamelCase(String, CaseConversionOptions)
 - uid: Wolfgang.Extensions.String.StringExtensions.ToCamelCase*
   name: ToCamelCase
@@ -215,22 +215,22 @@ references:
   fullName: Wolfgang.Extensions.String.StringExtensions.ToCamelCase
   nameWithType: StringExtensions.ToCamelCase
 - uid: Wolfgang.Extensions.String.StringExtensions.ToKebabCase(System.String)
-  name: ToKebabCase(string)
+  name: ToKebabCase(string?)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.ToKebabCase(System.String)
   name.vb: ToKebabCase(String)
-  fullName: Wolfgang.Extensions.String.StringExtensions.ToKebabCase(string)
+  fullName: Wolfgang.Extensions.String.StringExtensions.ToKebabCase(string?)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.ToKebabCase(String)
-  nameWithType: StringExtensions.ToKebabCase(string)
+  nameWithType: StringExtensions.ToKebabCase(string?)
   nameWithType.vb: StringExtensions.ToKebabCase(String)
 - uid: Wolfgang.Extensions.String.StringExtensions.ToKebabCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)
-  name: ToKebabCase(string, CaseConversionOptions)
+  name: ToKebabCase(string?, CaseConversionOptions)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.ToKebabCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)
   name.vb: ToKebabCase(String, CaseConversionOptions)
-  fullName: Wolfgang.Extensions.String.StringExtensions.ToKebabCase(string, Wolfgang.Extensions.String.CaseConversionOptions)
+  fullName: Wolfgang.Extensions.String.StringExtensions.ToKebabCase(string?, Wolfgang.Extensions.String.CaseConversionOptions)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.ToKebabCase(String, Wolfgang.Extensions.String.CaseConversionOptions)
-  nameWithType: StringExtensions.ToKebabCase(string, CaseConversionOptions)
+  nameWithType: StringExtensions.ToKebabCase(string?, CaseConversionOptions)
   nameWithType.vb: StringExtensions.ToKebabCase(String, CaseConversionOptions)
 - uid: Wolfgang.Extensions.String.StringExtensions.ToKebabCase*
   name: ToKebabCase
@@ -240,22 +240,22 @@ references:
   fullName: Wolfgang.Extensions.String.StringExtensions.ToKebabCase
   nameWithType: StringExtensions.ToKebabCase
 - uid: Wolfgang.Extensions.String.StringExtensions.ToPascalCase(System.String)
-  name: ToPascalCase(string)
+  name: ToPascalCase(string?)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.ToPascalCase(System.String)
   name.vb: ToPascalCase(String)
-  fullName: Wolfgang.Extensions.String.StringExtensions.ToPascalCase(string)
+  fullName: Wolfgang.Extensions.String.StringExtensions.ToPascalCase(string?)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.ToPascalCase(String)
-  nameWithType: StringExtensions.ToPascalCase(string)
+  nameWithType: StringExtensions.ToPascalCase(string?)
   nameWithType.vb: StringExtensions.ToPascalCase(String)
 - uid: Wolfgang.Extensions.String.StringExtensions.ToPascalCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)
-  name: ToPascalCase(string, CaseConversionOptions)
+  name: ToPascalCase(string?, CaseConversionOptions)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.ToPascalCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)
   name.vb: ToPascalCase(String, CaseConversionOptions)
-  fullName: Wolfgang.Extensions.String.StringExtensions.ToPascalCase(string, Wolfgang.Extensions.String.CaseConversionOptions)
+  fullName: Wolfgang.Extensions.String.StringExtensions.ToPascalCase(string?, Wolfgang.Extensions.String.CaseConversionOptions)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.ToPascalCase(String, Wolfgang.Extensions.String.CaseConversionOptions)
-  nameWithType: StringExtensions.ToPascalCase(string, CaseConversionOptions)
+  nameWithType: StringExtensions.ToPascalCase(string?, CaseConversionOptions)
   nameWithType.vb: StringExtensions.ToPascalCase(String, CaseConversionOptions)
 - uid: Wolfgang.Extensions.String.StringExtensions.ToPascalCase*
   name: ToPascalCase
@@ -265,22 +265,22 @@ references:
   fullName: Wolfgang.Extensions.String.StringExtensions.ToPascalCase
   nameWithType: StringExtensions.ToPascalCase
 - uid: Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(System.String)
-  name: ToSnakeCase(string)
+  name: ToSnakeCase(string?)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(System.String)
   name.vb: ToSnakeCase(String)
-  fullName: Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(string)
+  fullName: Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(string?)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(String)
-  nameWithType: StringExtensions.ToSnakeCase(string)
+  nameWithType: StringExtensions.ToSnakeCase(string?)
   nameWithType.vb: StringExtensions.ToSnakeCase(String)
 - uid: Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)
-  name: ToSnakeCase(string, CaseConversionOptions)
+  name: ToSnakeCase(string?, CaseConversionOptions)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)
   name.vb: ToSnakeCase(String, CaseConversionOptions)
-  fullName: Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(string, Wolfgang.Extensions.String.CaseConversionOptions)
+  fullName: Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(string?, Wolfgang.Extensions.String.CaseConversionOptions)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(String, Wolfgang.Extensions.String.CaseConversionOptions)
-  nameWithType: StringExtensions.ToSnakeCase(string, CaseConversionOptions)
+  nameWithType: StringExtensions.ToSnakeCase(string?, CaseConversionOptions)
   nameWithType.vb: StringExtensions.ToSnakeCase(String, CaseConversionOptions)
 - uid: Wolfgang.Extensions.String.StringExtensions.ToSnakeCase*
   name: ToSnakeCase
@@ -290,13 +290,13 @@ references:
   fullName: Wolfgang.Extensions.String.StringExtensions.ToSnakeCase
   nameWithType: StringExtensions.ToSnakeCase
 - uid: Wolfgang.Extensions.String.StringExtensions.ToTitleCase(System.String)
-  name: ToTitleCase(string)
+  name: ToTitleCase(string?)
   href: api/Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToTitleCase_System_String_
   commentId: M:Wolfgang.Extensions.String.StringExtensions.ToTitleCase(System.String)
   name.vb: ToTitleCase(String)
-  fullName: Wolfgang.Extensions.String.StringExtensions.ToTitleCase(string)
+  fullName: Wolfgang.Extensions.String.StringExtensions.ToTitleCase(string?)
   fullName.vb: Wolfgang.Extensions.String.StringExtensions.ToTitleCase(String)
-  nameWithType: StringExtensions.ToTitleCase(string)
+  nameWithType: StringExtensions.ToTitleCase(string?)
   nameWithType.vb: StringExtensions.ToTitleCase(String)
 - uid: Wolfgang.Extensions.String.StringExtensions.ToTitleCase*
   name: ToTitleCase

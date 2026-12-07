@@ -1,0 +1,55 @@
+Summary
+  Generated on: 12/7/2026 - 4:55:02 PM
+  Coverage date: 12/7/2026 - 4:54:56 PM - 12/7/2026 - 4:55:00 PM
+  Parser: MultiReport (4x Cobertura)
+  Assemblies: 5
+  Classes: 25
+  Files: 22
+  Line coverage: 100%
+  Covered lines: 1232
+  Uncovered lines: 0
+  Coverable lines: 1232
+  Total lines: 4751
+  Branch coverage: 87.7% (328 of 374)
+  Covered branches: 328
+  Total branches: 374
+  Method coverage: 100% (289 of 289)
+  Full method coverage: 100% (289 of 289)
+  Covered methods: 289
+  Fully covered methods: 289
+  Total methods: 289
+
+Wolfgang.Extensions.String                                                      100%
+  Wolfgang.Extensions.String.CaseConversionOptions                              100%
+  Wolfgang.Extensions.String.StringExtensions                                   100%
+
+Wolfgang.Extensions.String.Tests.DocExamples                                    100%
+  Wolfgang.Extensions.String.Tests.DocExamples.DocExample                       100%
+  Wolfgang.Extensions.String.Tests.DocExamples.DocExampleCompiler               100%
+  Wolfgang.Extensions.String.Tests.DocExamples.DocExampleInfrastructureTests    100%
+  Wolfgang.Extensions.String.Tests.DocExamples.DocExampleRotTests               100%
+  Wolfgang.Extensions.String.Tests.DocExamples.DocExampleSource                 100%
+  Wolfgang.Extensions.String.Tests.DocExamples.PackageReadmeTests               100%
+
+Wolfgang.Extensions.String.Tests.Fuzz                                           100%
+  Wolfgang.Extensions.String.Tests.Fuzz.FuzzPropertyAttribute                   100%
+  Wolfgang.Extensions.String.Tests.Fuzz.FuzzPropertyAttributeTests              100%
+  Wolfgang.Extensions.String.Tests.Fuzz.StringExtensionsProperties              100%
+
+Wolfgang.Extensions.String.Tests.Snapshots                                      100%
+  Wolfgang.Extensions.String.Tests.Snapshots.StringExtensionsSnapshotTests      100%
+
+Wolfgang.Extensions.String.Tests.Unit                                           100%
+  Wolfgang.Extensions.String.Tests.Unit.CaseConversionBufferTests               100%
+  Wolfgang.Extensions.String.Tests.Unit.CaseConversionOptionsTests              100%
+  Wolfgang.Extensions.String.Tests.Unit.CultureInvarianceTests                  100%
+  Wolfgang.Extensions.String.Tests.Unit.LeftTests                               100%
+  Wolfgang.Extensions.String.Tests.Unit.PadCenterTests                          100%
+  Wolfgang.Extensions.String.Tests.Unit.RightTests                              100%
+  Wolfgang.Extensions.String.Tests.Unit.SplitWordsTests                         100%
+  Wolfgang.Extensions.String.Tests.Unit.ToCamelCaseTests                        100%
+  Wolfgang.Extensions.String.Tests.Unit.ToKebabCaseTests                        100%
+  Wolfgang.Extensions.String.Tests.Unit.ToPascalCaseTests                       100%
+  Wolfgang.Extensions.String.Tests.Unit.ToSnakeCaseTests                        100%
+  Wolfgang.Extensions.String.Tests.Unit.ToTitleCaseTests                        100%
+  Wolfgang.Extensions.String.Tests.Unit.ZeroAllocationTests                     100%

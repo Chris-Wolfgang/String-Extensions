@@ -116,10 +116,10 @@
 </h3>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_Left_System_String_System_Int32_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.Left(System.String%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_Left_System_String_System_Int32_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.Left(System.String%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L37">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L42">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_Left_" data-uid="Wolfgang.Extensions.String.StringExtensions.Left*"></a>
   <h4 id="Wolfgang_Extensions_String_StringExtensions_Left_System_String_System_Int32_" data-uid="Wolfgang.Extensions.String.StringExtensions.Left(System.String,System.Int32)">Left(string?, int)</h4>
@@ -172,6 +172,10 @@ then the entire string is returned.</p>
       </tr>
     </tbody>
   </table>
+  <h5 id="Wolfgang_Extensions_String_StringExtensions_Left_System_String_System_Int32__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Counts UTF-16 code units (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a> values), not user-perceived characters: a surrogate pair
+(such as an emoji) or a base letter followed by a combining mark can be split.</p>
+</div>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_Left_System_String_System_Int32__examples">Examples</h5>
   <pre><code class="lang-csharp">using Wolfgang.Extensions.String;
 
@@ -198,19 +202,19 @@ var none = missing.Left(3);               // null</code></pre>
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.PadCenter(System.String%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.PadCenter(System.String%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L83">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L92">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_PadCenter_" data-uid="Wolfgang.Extensions.String.StringExtensions.PadCenter*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32_" data-uid="Wolfgang.Extensions.String.StringExtensions.PadCenter(System.String,System.Int32)">PadCenter(string, int)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32_" data-uid="Wolfgang.Extensions.String.StringExtensions.PadCenter(System.String,System.Int32)">PadCenter(string?, int)</h4>
   <div class="markdown level1 summary"><p>Returns a new string of a specified length in which the current string is centered with spaces padding either side.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string PadCenter(this string s, int totalWidth)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? PadCenter(this string? s, int totalWidth)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -231,8 +235,8 @@ var none = missing.Left(3);               // null</code></pre>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
         <td><span class="parametername">totalWidth</span></td>
-        <td><p>The number of characters in the resulting string. If <code class="paramref">totalWidth</code> is less than the length of
-<code class="paramref">s</code>, the original string is returned unchanged.</p>
+        <td><p>The number of characters in the resulting string. If <code class="paramref">totalWidth</code> is less than or equal to the length of
+<code class="paramref">s</code>, the original string instance is returned unchanged.</p>
 </td>
       </tr>
     </tbody>
@@ -249,17 +253,23 @@ var none = missing.Left(3);               // null</code></pre>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
         <td><p>A new string that is equivalent to <code class="paramref">s</code>, but center-aligned and padded on both sides with spaces.
-When the padding is uneven, the extra character is placed on the right.</p>
+When the padding is uneven, the extra character is placed on the right. <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when
+<code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
 </td>
       </tr>
     </tbody>
   </table>
+  <h5 id="Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><code class="paramref">totalWidth</code> counts UTF-16 code units (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a> values), not display
+width: a surrogate pair or a letter with a combining mark counts as two, and a double-width CJK
+character counts as one.</p>
+</div>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32__examples">Examples</h5>
   <pre><code class="lang-csharp">using Wolfgang.Extensions.String;
 
 var centered = "Hello".PadCenter(11);     // "   Hello   "
 var uneven = "Hello".PadCenter(8);        // " Hello  " (the extra space goes on the right)
-var unchanged = "Hello".PadCenter(3);     // "Hello" (already wider than totalWidth)</code></pre>
+var unchanged = "Hello".PadCenter(3);     // "Hello" (already at least totalWidth wide: the same instance is returned)</code></pre>
 
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
@@ -271,11 +281,6 @@ var unchanged = "Hello".PadCenter(3);     // "Hello" (already wider than totalWi
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
-</td>
-      </tr>
-      <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
         <td><p><code class="paramref">totalWidth</code> is less than zero.</p>
 </td>
@@ -284,19 +289,19 @@ var unchanged = "Hello".PadCenter(3);     // "Hello" (already wider than totalWi
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32_System_Char_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.PadCenter(System.String%2CSystem.Int32%2CSystem.Char)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32_System_Char_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.PadCenter(System.String%2CSystem.Int32%2CSystem.Char)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L115">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L128">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_PadCenter_" data-uid="Wolfgang.Extensions.String.StringExtensions.PadCenter*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32_System_Char_" data-uid="Wolfgang.Extensions.String.StringExtensions.PadCenter(System.String,System.Int32,System.Char)">PadCenter(string, int, char)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32_System_Char_" data-uid="Wolfgang.Extensions.String.StringExtensions.PadCenter(System.String,System.Int32,System.Char)">PadCenter(string?, int, char)</h4>
   <div class="markdown level1 summary"><p>Returns a new string of a specified length in which the current string is centered with a specified character padding either side.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string PadCenter(this string s, int totalWidth, char paddingChar)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? PadCenter(this string? s, int totalWidth, char paddingChar)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -317,8 +322,8 @@ var unchanged = "Hello".PadCenter(3);     // "Hello" (already wider than totalWi
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
         <td><span class="parametername">totalWidth</span></td>
-        <td><p>The number of characters in the resulting string. If <code class="paramref">totalWidth</code> is less than the length of
-<code class="paramref">s</code>, the original string is returned unchanged.</p>
+        <td><p>The number of characters in the resulting string. If <code class="paramref">totalWidth</code> is less than or equal to the length of
+<code class="paramref">s</code>, the original string instance is returned unchanged.</p>
 </td>
       </tr>
       <tr>
@@ -341,11 +346,17 @@ var unchanged = "Hello".PadCenter(3);     // "Hello" (already wider than totalWi
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
         <td><p>A new string that is equivalent to <code class="paramref">s</code>, but center-aligned and padded on both sides with the
-<code class="paramref">paddingChar</code> character. When the padding is uneven, the extra character is placed on the right.</p>
+<code class="paramref">paddingChar</code> character. When the padding is uneven, the extra character is placed on the right.
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when <code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
 </td>
       </tr>
     </tbody>
   </table>
+  <h5 id="Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32_System_Char__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p><code class="paramref">totalWidth</code> counts UTF-16 code units (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a> values), not display
+width: a surrogate pair or a letter with a combining mark counts as two, and a double-width CJK
+character counts as one.</p>
+</div>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_PadCenter_System_String_System_Int32_System_Char__examples">Examples</h5>
   <pre><code class="lang-csharp">using Wolfgang.Extensions.String;
 
@@ -362,11 +373,6 @@ var uneven = "Hello".PadCenter(8, '*');    // "*Hello**"</code></pre>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
-</td>
-      </tr>
-      <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
         <td><p><code class="paramref">totalWidth</code> is less than zero.</p>
 </td>
@@ -375,10 +381,10 @@ var uneven = "Hello".PadCenter(8, '*');    // "*Hello**"</code></pre>
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_Right_System_String_System_Int32_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.Right(System.String%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_Right_System_String_System_Int32_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.Right(System.String%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L182">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L200">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_Right_" data-uid="Wolfgang.Extensions.String.StringExtensions.Right*"></a>
   <h4 id="Wolfgang_Extensions_String_StringExtensions_Right_System_String_System_Int32_" data-uid="Wolfgang.Extensions.String.StringExtensions.Right(System.String,System.Int32)">Right(string?, int)</h4>
@@ -431,6 +437,10 @@ then the entire string is returned.</p>
       </tr>
     </tbody>
   </table>
+  <h5 id="Wolfgang_Extensions_String_StringExtensions_Right_System_String_System_Int32__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Counts UTF-16 code units (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a> values), not user-perceived characters: a surrogate pair
+(such as an emoji) or a base letter followed by a combining mark can be split.</p>
+</div>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_Right_System_String_System_Int32__examples">Examples</h5>
   <pre><code class="lang-csharp">using Wolfgang.Extensions.String;
 
@@ -457,13 +467,13 @@ var none = missing.Right(3);              // null</code></pre>
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_SplitWords_System_String_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.SplitWords(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_SplitWords_System_String_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.SplitWords(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L605">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L654">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_SplitWords_" data-uid="Wolfgang.Extensions.String.StringExtensions.SplitWords*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_SplitWords_System_String_" data-uid="Wolfgang.Extensions.String.StringExtensions.SplitWords(System.String)">SplitWords(string)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_SplitWords_System_String_" data-uid="Wolfgang.Extensions.String.StringExtensions.SplitWords(System.String)">SplitWords(string?)</h4>
   <div class="markdown level1 summary"><p>Splits a string into its words by the rules the case conversions use: a word is a run of letters
 and digits, every other character ends the word and is left out, an apostrophe is removed without
 ending the word, and a word also starts at a case boundary inside an identifier.</p>
@@ -471,7 +481,7 @@ ending the word, and a word also starts at a case boundary inside an identifier.
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;string&gt; SplitWords(this string s)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;string&gt; SplitWords(this string? s)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -503,7 +513,7 @@ ending the word, and a word also starts at a case boundary inside an identifier.
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
         <td><p>The words in the order they appear, with the casing they have in <code class="paramref">s</code>. The
-sequence is produced as it is enumerated.</p>
+sequence is produced as it is enumerated. It is empty when <code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
 </td>
       </tr>
     </tbody>
@@ -515,37 +525,21 @@ using Wolfgang.Extensions.String;
 var words = "SKUCode for user_login!".SplitWords().ToArray();
 // words == ["SKU", "Code", "for", "user", "login"]</code></pre>
 
-  <h5 class="exceptions">Exceptions</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Condition</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_SplitWords_System_String_Wolfgang_Extensions_String_CaseConversionOptions_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.SplitWords(System.String%2CWolfgang.Extensions.String.CaseConversionOptions)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_SplitWords_System_String_Wolfgang_Extensions_String_CaseConversionOptions_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.SplitWords(System.String%2CWolfgang.Extensions.String.CaseConversionOptions)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L641">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L694">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_SplitWords_" data-uid="Wolfgang.Extensions.String.StringExtensions.SplitWords*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_SplitWords_System_String_Wolfgang_Extensions_String_CaseConversionOptions_" data-uid="Wolfgang.Extensions.String.StringExtensions.SplitWords(System.String,Wolfgang.Extensions.String.CaseConversionOptions)">SplitWords(string, CaseConversionOptions)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_SplitWords_System_String_Wolfgang_Extensions_String_CaseConversionOptions_" data-uid="Wolfgang.Extensions.String.StringExtensions.SplitWords(System.String,Wolfgang.Extensions.String.CaseConversionOptions)">SplitWords(string?, CaseConversionOptions)</h4>
   <div class="markdown level1 summary"><p>Splits a string into its words by the rules in <code class="paramref">options</code>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;string&gt; SplitWords(this string s, CaseConversionOptions options)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;string&gt; SplitWords(this string? s, CaseConversionOptions options)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -582,7 +576,8 @@ var words = "SKUCode for user_login!".SplitWords().ToArray();
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
-        <td><p>The words in the order they appear, with the casing they have in <code class="paramref">s</code>. When
+        <td><p>The words in the order they appear, with the casing they have in <code class="paramref">s</code>, or an empty
+sequence when <code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>. When
 <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html#Wolfgang_Extensions_String_CaseConversionOptions_WordSplitter">WordSplitter</a> is set, the result is what that function returns,
 without its <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> and empty words.</p>
 </td>
@@ -609,7 +604,7 @@ var words = "Hello, big World!".SplitWords(options).ToArray();
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> or <code class="paramref">options</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+        <td><p><code class="paramref">options</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
 </td>
       </tr>
       <tr>
@@ -621,20 +616,20 @@ var words = "Hello, big World!".SplitWords(options).ToArray();
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToCamelCase(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToCamelCase(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L241">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L259">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_ToCamelCase_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToCamelCase*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToCamelCase(System.String)">ToCamelCase(string)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToCamelCase(System.String)">ToCamelCase(string?)</h4>
   <div class="markdown level1 summary"><p>Converts a string to camelCase: its words run together, the first in lower case and every later one
 with its first letter in upper case and the rest in lower case.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string ToCamelCase(this string s)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? ToCamelCase(this string? s)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -665,7 +660,7 @@ with its first letter in upper case and the rest in lower case.</p>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><p>The specified string in camel case. It is empty when the string has no letters or digits.</p>
+        <td><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when <code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>; otherwise, the specified string in camel case. It is empty when the string has no letters or digits.</p>
 </td>
       </tr>
     </tbody>
@@ -685,7 +680,9 @@ and a digit stays with the word before it: <code>SKUCode</code> is <code>SKU</co
 </p>
 <p>
 Letters are cased one <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a> at a time with the invariant culture, so the result does not
-depend on the current culture.
+depend on the current culture. A letter with no invariant mapping, such as U+0130 (capital I with dot
+above) or U+0131 (small dotless i), is left as it is. The case mappings come from the runtime's Unicode
+data, so a few letters (for example Georgian Mtavruli) convert differently on .NET Framework and on .NET.
 </p>
 </div>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String__examples">Examples</h5>
@@ -697,37 +694,21 @@ var camel = " A sample string, for processing! ".ToCamelCase();
 var fromIdentifier = "UserLoginCount".ToCamelCase();
 // fromIdentifier == "userLoginCount"</code></pre>
 
-  <h5 class="exceptions">Exceptions</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Condition</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToCamelCase(System.String%2CWolfgang.Extensions.String.CaseConversionOptions)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToCamelCase(System.String%2CWolfgang.Extensions.String.CaseConversionOptions)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L279">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L301">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_ToCamelCase_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToCamelCase*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToCamelCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)">ToCamelCase(string, CaseConversionOptions)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToCamelCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)">ToCamelCase(string?, CaseConversionOptions)</h4>
   <div class="markdown level1 summary"><p>Converts a string to camel case, finding its words by the rules in <code class="paramref">options</code>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string ToCamelCase(this string s, CaseConversionOptions options)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? ToCamelCase(this string? s, CaseConversionOptions options)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -764,14 +745,14 @@ var fromIdentifier = "UserLoginCount".ToCamelCase();
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><p>The specified string in camel case. It is empty when no word is found.</p>
+        <td><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when <code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>; otherwise, the specified string in camel case. It is empty when no word is found.</p>
 </td>
       </tr>
     </tbody>
   </table>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions__remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>With a new <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html">CaseConversionOptions</a> the result is the same as
-<a class="xref" href="Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_">ToCamelCase(string)</a> gives. When <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html#Wolfgang_Extensions_String_CaseConversionOptions_WordSplitter">WordSplitter</a> is
+<a class="xref" href="Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_">ToCamelCase(string?)</a> gives. When <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html#Wolfgang_Extensions_String_CaseConversionOptions_WordSplitter">WordSplitter</a> is
 set, the words it returns are cased and joined as they are.</p>
 </div>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_ToCamelCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions__examples">Examples</h5>
@@ -793,7 +774,7 @@ var camel = "iPhone case".ToCamelCase(options);
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> or <code class="paramref">options</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+        <td><p><code class="paramref">options</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
 </td>
       </tr>
       <tr>
@@ -805,19 +786,19 @@ var camel = "iPhone case".ToCamelCase(options);
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToKebabCase(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToKebabCase(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L328">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L354">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_ToKebabCase_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToKebabCase*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToKebabCase(System.String)">ToKebabCase(string)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToKebabCase(System.String)">ToKebabCase(string?)</h4>
   <div class="markdown level1 summary"><p>Converts a string to kebab case: its words in lower case with one dash between them.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string ToKebabCase(this string s)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? ToKebabCase(this string? s)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -848,7 +829,7 @@ var camel = "iPhone case".ToCamelCase(options);
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><p>The specified string in kebab case. It is empty when the string has no letters or digits.</p>
+        <td><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when <code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>; otherwise, the specified string in kebab case. It is empty when the string has no letters or digits.</p>
 </td>
       </tr>
     </tbody>
@@ -868,7 +849,9 @@ and a digit stays with the word before it: <code>SKUCode</code> is <code>SKU</co
 </p>
 <p>
 Letters are cased one <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a> at a time with the invariant culture, so the result does not
-depend on the current culture.
+depend on the current culture. A letter with no invariant mapping, such as U+0130 (capital I with dot
+above) or U+0131 (small dotless i), is left as it is. The case mappings come from the runtime's Unicode
+data, so a few letters (for example Georgian Mtavruli) convert differently on .NET Framework and on .NET.
 </p>
 </div>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String__examples">Examples</h5>
@@ -880,37 +863,21 @@ var kebab = " A sample string, for processing! ".ToKebabCase();
 var fromIdentifier = "UserLoginCount".ToKebabCase();
 // fromIdentifier == "user-login-count"</code></pre>
 
-  <h5 class="exceptions">Exceptions</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Condition</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToKebabCase(System.String%2CWolfgang.Extensions.String.CaseConversionOptions)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToKebabCase(System.String%2CWolfgang.Extensions.String.CaseConversionOptions)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L366">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L396">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_ToKebabCase_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToKebabCase*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToKebabCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)">ToKebabCase(string, CaseConversionOptions)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToKebabCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)">ToKebabCase(string?, CaseConversionOptions)</h4>
   <div class="markdown level1 summary"><p>Converts a string to kebab case, finding its words by the rules in <code class="paramref">options</code>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string ToKebabCase(this string s, CaseConversionOptions options)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? ToKebabCase(this string? s, CaseConversionOptions options)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -947,14 +914,14 @@ var fromIdentifier = "UserLoginCount".ToKebabCase();
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><p>The specified string in kebab case. It is empty when no word is found.</p>
+        <td><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when <code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>; otherwise, the specified string in kebab case. It is empty when no word is found.</p>
 </td>
       </tr>
     </tbody>
   </table>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions__remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>With a new <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html">CaseConversionOptions</a> the result is the same as
-<a class="xref" href="Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_">ToKebabCase(string)</a> gives. When <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html#Wolfgang_Extensions_String_CaseConversionOptions_WordSplitter">WordSplitter</a> is
+<a class="xref" href="Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_">ToKebabCase(string?)</a> gives. When <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html#Wolfgang_Extensions_String_CaseConversionOptions_WordSplitter">WordSplitter</a> is
 set, the words it returns are cased and joined as they are.</p>
 </div>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_ToKebabCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions__examples">Examples</h5>
@@ -976,7 +943,7 @@ var kebab = "iPhone case".ToKebabCase(options);
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> or <code class="paramref">options</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+        <td><p><code class="paramref">options</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
 </td>
       </tr>
       <tr>
@@ -988,20 +955,20 @@ var kebab = "iPhone case".ToKebabCase(options);
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToPascalCase(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToPascalCase(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L416">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L450">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_ToPascalCase_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToPascalCase*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToPascalCase(System.String)">ToPascalCase(string)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToPascalCase(System.String)">ToPascalCase(string?)</h4>
   <div class="markdown level1 summary"><p>Converts a string to PascalCase: its words run together, each with its first letter in upper case and
 the rest in lower case.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string ToPascalCase(this string s)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? ToPascalCase(this string? s)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1032,7 +999,7 @@ the rest in lower case.</p>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><p>The specified string in Pascal case. It is empty when the string has no letters or digits.</p>
+        <td><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when <code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>; otherwise, the specified string in Pascal case. It is empty when the string has no letters or digits.</p>
 </td>
       </tr>
     </tbody>
@@ -1052,7 +1019,9 @@ and a digit stays with the word before it: <code>SKUCode</code> is <code>SKU</co
 </p>
 <p>
 Letters are cased one <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a> at a time with the invariant culture, so the result does not
-depend on the current culture.
+depend on the current culture. A letter with no invariant mapping, such as U+0130 (capital I with dot
+above) or U+0131 (small dotless i), is left as it is. The case mappings come from the runtime's Unicode
+data, so a few letters (for example Georgian Mtavruli) convert differently on .NET Framework and on .NET.
 </p>
 </div>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String__examples">Examples</h5>
@@ -1064,37 +1033,21 @@ var pascal = " A sample string, for processing! ".ToPascalCase();
 var fromIdentifier = "user_login_count".ToPascalCase();
 // fromIdentifier == "UserLoginCount"</code></pre>
 
-  <h5 class="exceptions">Exceptions</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Condition</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToPascalCase(System.String%2CWolfgang.Extensions.String.CaseConversionOptions)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToPascalCase(System.String%2CWolfgang.Extensions.String.CaseConversionOptions)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L454">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L492">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_ToPascalCase_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToPascalCase*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToPascalCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)">ToPascalCase(string, CaseConversionOptions)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToPascalCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)">ToPascalCase(string?, CaseConversionOptions)</h4>
   <div class="markdown level1 summary"><p>Converts a string to Pascal case, finding its words by the rules in <code class="paramref">options</code>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string ToPascalCase(this string s, CaseConversionOptions options)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? ToPascalCase(this string? s, CaseConversionOptions options)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1131,14 +1084,14 @@ var fromIdentifier = "user_login_count".ToPascalCase();
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><p>The specified string in Pascal case. It is empty when no word is found.</p>
+        <td><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when <code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>; otherwise, the specified string in Pascal case. It is empty when no word is found.</p>
 </td>
       </tr>
     </tbody>
   </table>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions__remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>With a new <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html">CaseConversionOptions</a> the result is the same as
-<a class="xref" href="Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_">ToPascalCase(string)</a> gives. When <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html#Wolfgang_Extensions_String_CaseConversionOptions_WordSplitter">WordSplitter</a> is
+<a class="xref" href="Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_">ToPascalCase(string?)</a> gives. When <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html#Wolfgang_Extensions_String_CaseConversionOptions_WordSplitter">WordSplitter</a> is
 set, the words it returns are cased and joined as they are.</p>
 </div>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_ToPascalCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions__examples">Examples</h5>
@@ -1160,7 +1113,7 @@ var pascal = "iPhone case".ToPascalCase(options);
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> or <code class="paramref">options</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+        <td><p><code class="paramref">options</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
 </td>
       </tr>
       <tr>
@@ -1172,19 +1125,19 @@ var pascal = "iPhone case".ToPascalCase(options);
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L503">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L545">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToSnakeCase*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(System.String)">ToSnakeCase(string)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(System.String)">ToSnakeCase(string?)</h4>
   <div class="markdown level1 summary"><p>Converts a string to snake case: its words in lower case with one underscore between them.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string ToSnakeCase(this string s)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? ToSnakeCase(this string? s)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1215,7 +1168,7 @@ var pascal = "iPhone case".ToPascalCase(options);
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><p>The specified string in snake case. It is empty when the string has no letters or digits.</p>
+        <td><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when <code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>; otherwise, the specified string in snake case. It is empty when the string has no letters or digits.</p>
 </td>
       </tr>
     </tbody>
@@ -1235,7 +1188,9 @@ and a digit stays with the word before it: <code>SKUCode</code> is <code>SKU</co
 </p>
 <p>
 Letters are cased one <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a> at a time with the invariant culture, so the result does not
-depend on the current culture.
+depend on the current culture. A letter with no invariant mapping, such as U+0130 (capital I with dot
+above) or U+0131 (small dotless i), is left as it is. The case mappings come from the runtime's Unicode
+data, so a few letters (for example Georgian Mtavruli) convert differently on .NET Framework and on .NET.
 </p>
 </div>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String__examples">Examples</h5>
@@ -1247,37 +1202,21 @@ var snake = " A sample string, for processing! ".ToSnakeCase();
 var fromIdentifier = "UserLoginCount".ToSnakeCase();
 // fromIdentifier == "user_login_count"</code></pre>
 
-  <h5 class="exceptions">Exceptions</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Condition</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(System.String%2CWolfgang.Extensions.String.CaseConversionOptions)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(System.String%2CWolfgang.Extensions.String.CaseConversionOptions)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L541">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L587">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToSnakeCase*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)">ToSnakeCase(string, CaseConversionOptions)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToSnakeCase(System.String,Wolfgang.Extensions.String.CaseConversionOptions)">ToSnakeCase(string?, CaseConversionOptions)</h4>
   <div class="markdown level1 summary"><p>Converts a string to snake case, finding its words by the rules in <code class="paramref">options</code>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string ToSnakeCase(this string s, CaseConversionOptions options)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? ToSnakeCase(this string? s, CaseConversionOptions options)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1314,14 +1253,14 @@ var fromIdentifier = "UserLoginCount".ToSnakeCase();
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><p>The specified string in snake case. It is empty when no word is found.</p>
+        <td><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when <code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>; otherwise, the specified string in snake case. It is empty when no word is found.</p>
 </td>
       </tr>
     </tbody>
   </table>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions__remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>With a new <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html">CaseConversionOptions</a> the result is the same as
-<a class="xref" href="Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_">ToSnakeCase(string)</a> gives. When <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html#Wolfgang_Extensions_String_CaseConversionOptions_WordSplitter">WordSplitter</a> is
+<a class="xref" href="Wolfgang.Extensions.String.StringExtensions.html#Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_">ToSnakeCase(string?)</a> gives. When <a class="xref" href="Wolfgang.Extensions.String.CaseConversionOptions.html#Wolfgang_Extensions_String_CaseConversionOptions_WordSplitter">WordSplitter</a> is
 set, the words it returns are cased and joined as they are.</p>
 </div>
   <h5 id="Wolfgang_Extensions_String_StringExtensions_ToSnakeCase_System_String_Wolfgang_Extensions_String_CaseConversionOptions__examples">Examples</h5>
@@ -1343,7 +1282,7 @@ var snake = "iPhone case".ToSnakeCase(options);
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> or <code class="paramref">options</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+        <td><p><code class="paramref">options</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
 </td>
       </tr>
       <tr>
@@ -1355,19 +1294,19 @@ var snake = "iPhone case".ToSnakeCase(options);
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToTitleCase_System_String_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToTitleCase(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions_ToTitleCase_System_String_.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions.ToTitleCase(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L574">View Source</a>
+    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L622">View Source</a>
   </span>
   <a id="Wolfgang_Extensions_String_StringExtensions_ToTitleCase_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToTitleCase*"></a>
-  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToTitleCase_System_String_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToTitleCase(System.String)">ToTitleCase(string)</h4>
+  <h4 id="Wolfgang_Extensions_String_StringExtensions_ToTitleCase_System_String_" data-uid="Wolfgang.Extensions.String.StringExtensions.ToTitleCase(System.String)">ToTitleCase(string?)</h4>
   <div class="markdown level1 summary"><p>Capitalizes each word, leaving spaces and punctuation.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string ToTitleCase(this string s)</code></pre>
+    <pre><code class="lang-csharp hljs">public static string? ToTitleCase(this string? s)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1398,7 +1337,7 @@ var snake = "iPhone case".ToSnakeCase(options);
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><p>The specified string in title case.</p>
+        <td><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when <code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>; otherwise, the specified string in title case.</p>
 </td>
       </tr>
     </tbody>
@@ -1414,22 +1353,6 @@ proper names and addresses may require specialized handling.</p>
 var title = "a sample string for processing!".ToTitleCase();
 // title == "A Sample String For Processing!" (under en-US)</code></pre>
 
-  <h5 class="exceptions">Exceptions</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Condition</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p><code class="paramref">s</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
 
 </article>
           </div>
@@ -1439,10 +1362,10 @@ var title = "a sample string for processing!".ToTitleCase();
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.2.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Edit this page</a>
+                    <a href="https://github.com/Chris-Wolfgang/String-Extensions/new/v0.3.0/apiSpec/new?filename=Wolfgang_Extensions_String_StringExtensions.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.String.StringExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Edit this page</a>
                   </li>
                   <li>
-                    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.2.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L12" class="contribution-link">View Source</a>
+                    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/src/Wolfgang.Extensions.String/StringExtensions.cs/#L13" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>
