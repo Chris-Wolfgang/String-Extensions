@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795971504186,
+  "lastUpdate": 1796657720003,
   "repoUrl": "https://github.com/Chris-Wolfgang/String-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -1824,6 +1824,102 @@ window.BENCHMARK_DATA = {
             "value": 25.67403996984164,
             "unit": "ns",
             "range": "± 0.36320295808449304"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3786d80045ce88fb884917e2864a2871f71cf60d",
+          "message": "fix(inspectcode): file-wide ReSharper disables in the NotNullIfNotNull polyfill (#413)\n\nThe two \"disable once\" comments were honoured on some InspectCode runs and\nnot on others, so any PR could pick up alerts #40/#58 without touching the file.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T10:32:39-05:00",
+          "tree_id": "3681f87c96bb4b65e26a3f6532d04fcd4747dcce",
+          "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/3786d80045ce88fb884917e2864a2871f71cf60d"
+        },
+        "date": 1796657718982,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToTitleCase",
+            "value": 239.79417053858438,
+            "unit": "ns",
+            "range": "± 5.35893420594578"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToCamelCase",
+            "value": 131.5663700501124,
+            "unit": "ns",
+            "range": "± 3.0122096469433495"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToPascalCase",
+            "value": 120.22632706165314,
+            "unit": "ns",
+            "range": "± 1.2986198096756514"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToKebabCase",
+            "value": 139.60345542430878,
+            "unit": "ns",
+            "range": "± 3.116694237167599"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToSnakeCase",
+            "value": 136.18074413140616,
+            "unit": "ns",
+            "range": "± 0.5608649579829171"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Substring_Left",
+            "value": 7.422798186540604,
+            "unit": "ns",
+            "range": "± 0.03655620639010706"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Left",
+            "value": 9.169557427366575,
+            "unit": "ns",
+            "range": "± 0.2148304811386489"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Substring_Right",
+            "value": 7.463204478224118,
+            "unit": "ns",
+            "range": "± 0.037758371706235645"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Right",
+            "value": 9.54288943608602,
+            "unit": "ns",
+            "range": "± 0.23944358261895451"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.Manual_PadLeftPadRight",
+            "value": 31.02694869041443,
+            "unit": "ns",
+            "range": "± 0.31633092498927046"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.PadCenter",
+            "value": 18.356460998455685,
+            "unit": "ns",
+            "range": "± 0.07262989863745299"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.PadCenter_WithChar",
+            "value": 18.5330730676651,
+            "unit": "ns",
+            "range": "± 0.3537175035855258"
           }
         ]
       }
