@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-07
+
+### Breaking changes
+
+- Every method now accepts a `null` string instead of throwing `ArgumentNullException`: the case conversions and `PadCenter` return `null` and `SplitWords` returns an empty sequence, while a non-null input still gives a non-null result (`[return: NotNullIfNotNull]`) and a `null` `CaseConversionOptions` or a negative length still throws. (#403)
+
+### Fixed
+
+- `PadCenter` now returns the original string instance, without allocating a copy, when `totalWidth` equals the string's length, as the README already said. (#365)
+
+### Documentation
+
+- The NuGet package now carries its own short readme, with absolute links and only badges nuget.org renders, instead of the repository README whose relative links were dead text on nuget.org. (#386)
+- The docs now say that every method counts UTF-16 code units, and what invariant casing does not guarantee (`İ` / `ı` unchanged, results that follow the runtime's Unicode data). (#385)
+
+### Internal
+
+- Removed the hand-written `Tests.AotSmoke` console consumer; `Tests.Aot` (the unit suite built as a Native AOT executable) is now the only AOT harness. (#410)
+- The `NotNullIfNotNullAttribute` polyfill uses file-wide ReSharper disables so InspectCode stops reporting its two suppressed findings on some runs. (#413)
+
 ## [0.2.0] - 2026-11-25
 
 ### Breaking changes
@@ -74,6 +94,8 @@ Initial release.
   and `ToTitleCase`.
 - Multi-targeting: .NET Framework 4.6.2, .NET Standard 2.0, .NET 8.0, .NET 10.0.
 
-[Unreleased]: https://github.com/Chris-Wolfgang/String-Extensions/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Chris-Wolfgang/String-Extensions/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Chris-Wolfgang/String-Extensions/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/Chris-Wolfgang/String-Extensions/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/Chris-Wolfgang/String-Extensions/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Chris-Wolfgang/String-Extensions/releases/tag/v0.1.0
