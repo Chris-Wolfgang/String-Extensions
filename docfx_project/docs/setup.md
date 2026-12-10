@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- [.NET 10.0 SDK](https://dotnet.microsoft.com/download). The test project also targets older frameworks; tests for a framework run only when its runtime (or, for .NET Framework, Windows) is available.
+- [.NET 10.0 SDK](https://dotnet.microsoft.com/download) to build this repository. That is a build-tool requirement only: your own project can target any framework the package ships for (`net462`, `netstandard2.0`, `net8.0`, `net10.0`). The test project also targets older frameworks; tests for a framework run only when its runtime (or, for .NET Framework, Windows) is available.
 - Optional: [PowerShell 7](https://github.com/PowerShell/PowerShell) for the scripts under `scripts/`.
 
 ## Repository layout
