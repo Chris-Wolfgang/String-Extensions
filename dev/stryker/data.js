@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796537340019,
+  "lastUpdate": 1797142184103,
   "repoUrl": "https://github.com/Chris-Wolfgang/String-Extensions",
   "entries": {
     "Mutation score": [
@@ -237,6 +237,33 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/69c9e8a83d1d0e7c466169922c9177709ebc3d97"
         },
         "date": 1796537337619,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.String.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "693a8bafe7b60f8fd9796df47b76d1270bd8ddc9",
+          "message": "docs: say the .NET SDK requirement is for building, not a consumer TFM limit (#421)\n\nThe SDK prerequisite lines read as if a consumer's project must target the\nnewest framework (\"required for the repo's netNN.0 target; older SDKs cannot\nload the csproj\"). The SDK only applies to building this repository; the\npackage ships net462;netstandard2.0;net8.0;net10.0 for consumers. Same fix as ETL-SqlBulkCopy#745.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T01:54:28Z",
+          "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/693a8bafe7b60f8fd9796df47b76d1270bd8ddc9"
+        },
+        "date": 1797142180670,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
