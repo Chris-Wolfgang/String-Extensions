@@ -7,7 +7,8 @@ namespace Wolfgang.Extensions.String.Tests.Unit;
 /// <summary>
 /// Asserts that the call shapes documented as allocation-free stay allocation-free, and that
 /// <see cref="StringExtensions.PadCenter(string, int, char)"/> allocates only its result, measured with
-/// <see cref="GC.GetAllocatedBytesForCurrentThread"/> over many iterations after a warm-up pass.
+/// <see cref="GC.GetAllocatedBytesForCurrentThread"/> over many iterations after a warm-up pass, keeping
+/// the smallest of several measured passes.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -41,6 +42,8 @@ namespace Wolfgang.Extensions.String.Tests.Unit;
 public class ZeroAllocationTests
 {
     private const int Iterations = 10_000;
+
+    private const int MeasuredPasses = 5;
 
     private const string Value = "Sample Text";
 
@@ -156,21 +159,30 @@ public class ZeroAllocationTests
 
     private static long MeasureBytes(Func<string?> call)
     {
-        // Warm-up with a full pass: JIT compilation, first-call type loading and the tiered-JIT
-        // promotion that happens part-way through the first few thousand calls can allocate a few
-        // bytes once. That is not the call's cost, so it stays out of the measured pass.
+        // Warm-up with a full pass: JIT compilation and first-call type loading allocate a few bytes
+        // once. That is not the call's cost, so it stays out of the measured passes.
         for (var i = 0; i < Iterations; i++)
         {
             _ = call();
         }
 
-        var before = GC.GetAllocatedBytesForCurrentThread();
-        for (var i = 0; i < Iterations; i++)
+        // Tiered-JIT promotion runs after a time delay, not a call count, so it can still land in a
+        // measured pass after the warm-up and add a one-off allocation of a few kilobytes. Measure
+        // several passes and keep the smallest: a real per-call allocation shows up in every pass,
+        // a one-off cannot.
+        var smallest = long.MaxValue;
+        for (var pass = 0; pass < MeasuredPasses; pass++)
         {
-            _ = call();
+            var before = GC.GetAllocatedBytesForCurrentThread();
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = call();
+            }
+
+            smallest = Math.Min(smallest, GC.GetAllocatedBytesForCurrentThread() - before);
         }
 
-        return GC.GetAllocatedBytesForCurrentThread() - before;
+        return smallest;
     }
 }
 #endif
