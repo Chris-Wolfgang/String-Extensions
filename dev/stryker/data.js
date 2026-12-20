@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797142184103,
+  "lastUpdate": 1797746951034,
   "repoUrl": "https://github.com/Chris-Wolfgang/String-Extensions",
   "entries": {
     "Mutation score": [
@@ -264,6 +264,33 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/693a8bafe7b60f8fd9796df47b76d1270bd8ddc9"
         },
         "date": 1797142180670,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.String.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "72f511c3a5c38e07f47a1f70b81109a1e63a670c",
+          "message": "test: keep the smallest of several passes in the zero-allocation tests (#426)\n\nMeasureBytes warmed up for one pass and then measured one pass. Tiered-JIT\npromotion is triggered by a time delay rather than a call count, so on a fast\nrunner it can land in the measured pass and add a one-off allocation\n(7,488 bytes on net6.0, macos-26-arm64, on a docs-only commit).\n\nMeasure five passes after the warm-up and return the smallest. A real per-call\nallocation shows up in every pass; a one-off cannot. CaseConversionBufferTests\nalready allows 64 bytes per call of noise, so it is left as is.\n\nCloses #423\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T17:06:48Z",
+          "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/72f511c3a5c38e07f47a1f70b81109a1e63a670c"
+        },
+        "date": 1797746947878,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
