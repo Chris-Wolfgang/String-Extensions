@@ -13,7 +13,7 @@ name: PR Benchmarks
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
-    branches: [main]
+    branches: [main, develop]
     paths:
       - 'src/**'
       - 'benchmarks/**'
