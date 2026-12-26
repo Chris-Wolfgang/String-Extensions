@@ -74,7 +74,13 @@ jobs:
             grep -qE '<TargetFrameworks?>[^<]*net10\.0' <<< "$flat" || continue
             name="$(basename "$proj" .csproj)"
             dotnet test "$proj" --configuration Release --framework net10.0 \
-              --logger "trx;LogFileName=$name.trx" --results-directory "$GITHUB_WORKSPACE/trx"
+              --logger "trx;LogFileName=$name.trx" --results-directory "$GITHUB_WORKSPACE/trx" 2>&1 | tee "$RUNNER_TEMP/test.log"
+            # `dotnet test` exits 0 when the runner finds NO tests, and a suite that is empty on
+            # every platform would still compare equal. Same matcher as pr.yaml.
+            if grep -q "No test is available" "$RUNNER_TEMP/test.log" || ! grep -qiE "total( tests)?:[[:space:]]*[1-9][0-9]*" "$RUNNER_TEMP/test.log"; then
+              echo "::error file=$proj::Zero tests ran — the test adapter found nothing to execute (missing/incompatible xunit.runner.visualstudio?)."
+              exit 1
+            fi
             count=$((count + 1))
           done < <(git ls-files 'tests/**/*.csproj')
           if [ "$count" -eq 0 ]; then
