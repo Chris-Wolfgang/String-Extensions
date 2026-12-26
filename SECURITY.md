@@ -97,8 +97,10 @@ release after it is the first one this check applies to.
 ### 3. SBOM
 
 Each release attaches a CycloneDX SBOM, `Wolfgang.Extensions.String.bom.json` (0.1.1 has one),
-listing the package's dependency graph for vulnerability scanning and license review. The package
-has no run-time package dependencies; `license-audit.yaml` checks the full transitive closure
+listing the package's dependency graph for vulnerability scanning and license review. On .NET 8 and
+later the package has no run-time package dependencies. Since 0.2.0, on .NET Framework 4.6.2 and .NET
+Standard 2.0 it depends on `System.Memory`, which brings in `System.Buffers`, `System.Numerics.Vectors`
+and `System.Runtime.CompilerServices.Unsafe`. `license-audit.yaml` checks the full transitive closure
 against an allow-list on every pull request and weekly.
 
 ### 4. Rebuild it yourself
