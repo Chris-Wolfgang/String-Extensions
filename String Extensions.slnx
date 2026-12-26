@@ -63,12 +63,20 @@
     <File Path="docs/adr/0003-explicit-usings-in-multi-target-projects.md" />
     <File Path="docs/adr/0004-invariant-casing-except-totitlecase.md" />
     <File Path="docs/adr/0005-left-right-null-tolerant.md" />
+    <File Path="docs/adr/0006-one-word-splitter-for-the-case-conversions.md" />
+    <File Path="docs/adr/0007-options-overloads-and-a-custom-word-splitter.md" />
+    <File Path="docs/adr/0008-system-memory-on-the-older-targets.md" />
+    <File Path="docs/adr/0009-null-in-null-out.md" />
     <File Path="docs/adr/TEMPLATE.md" />
     <File Path="docs/adr/index.md" />
   </Folder>
   <Folder Name="/.root/docs/migrations/">
     <File Path="docs/migrations/README.md" />
     <File Path="docs/migrations/TEMPLATE-major-version-migration.md" />
+    <File Path="docs/migrations/v0.1-to-v0.2.md" />
+  </Folder>
+  <Folder Name="/.root/docs/review/">
+    <File Path="docs/review/flows.md" />
   </Folder>
   <Folder Name="/benchmarks/">
     <Project Path="benchmarks/Wolfgang.Extensions.String.Benchmarks/Wolfgang.Extensions.String.Benchmarks.csproj" />
