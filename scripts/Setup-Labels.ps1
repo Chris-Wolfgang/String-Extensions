@@ -8,8 +8,9 @@
     other workflows. Run this locally once after creating a new repo from the template.
     
     Labels created (existing ones are updated to the canonical colour and description):
-    - bug, needs-triage        — applied by the bug-report issue form
-    - enhancement, feature-request — applied by the feature-request issue form
+    - bug                      — applied by the bug-report issue form
+    - enhancement              — applied by the feature-request issue form
+    - needs-triage, feature-request — not applied by any issue form; add them by hand
     - dependencies             (blue)   — applied automatically by Dependabot to every update PR
     - no-changelog             (yellow) — waives the changelog-fragment PR check for src/ changes with no user-visible effect
     - maintenance              (steel)  — kind label, applied to the per-repo parent Maintenance issue
