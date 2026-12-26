@@ -741,8 +741,9 @@ public static class StringExtensions
         var text = RemoveApostrophes(s);
 
         // Every character can gain at most one delimiter in front of it, so the buffer is twice
-        // the string. The choice is made on the length of the string, not on the doubled length:
-        // doubling a very long string's length overflows, and must not pick the stack.
+        // the string. The length test keeps a long string off the stack. Doubling cannot overflow,
+        // because a string holds at most 0x3FFFFFDF characters, but the array for a string near that
+        // length takes about 4 GB and can fail with an OutOfMemoryException.
         var output = text.Length <= LongestStringOnTheStack
             ? stackalloc char[text.Length * 2]
             : new char[text.Length * 2];
