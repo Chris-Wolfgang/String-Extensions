@@ -243,6 +243,24 @@ View the complete configuration in [.editorconfig](.editorconfig).
 - Reference related issues in your pull request description.
 - Keep changes focused and atomic - one feature/fix per PR.
 - Update documentation if you change public APIs.
+- Add a [changelog fragment](#changelog-fragment) if you change anything under `src/`.
+- Put [protected configuration files](#protected-configuration-files) in a pull request of their own.
+
+### Changelog fragment
+
+Do not edit `CHANGELOG.md`. A pull request that changes `src/` adds one file under `changelog/unreleased/`
+with a `type:` line and a sentence for the user of the package. The `Changelog Fragment Check` fails without
+it, unless a maintainer adds the `no-changelog` label for a change with no user-visible effect. See
+[changelog/unreleased/README.md](changelog/unreleased/README.md) for the format and the types.
+
+### Protected configuration files
+
+Some files decide what CI checks: the workflows, the analyzer and code-style settings, the shared build
+properties and banned-API list, the coverage, license and secret-scan settings, the pinned tool versions,
+and the scripts that the CI gates run. The `Protected Files Guard` fails a pull request that changes any of
+them together with anything else, so split those changes into their own pull request, which a maintainer
+reviews on its own. If your code needs the configuration change, that pull request goes first. See
+[docs/WORKFLOW_SECURITY.md](docs/WORKFLOW_SECURITY.md) for the exact list and the reasons.
 
 ---
 
