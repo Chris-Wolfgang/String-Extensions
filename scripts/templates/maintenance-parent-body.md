@@ -21,7 +21,7 @@ This issue is the living **improvement menu** for this repo. It is intentionally
 - Validate performance gains via benchmark deltas
 
 ### Testing (`maintenance - testing`)
-- Achieve / maintain code coverage: ≥ 95 % for `src/`, 100 % for test projects
+- Achieve / maintain code coverage at or above the gates in `pr.yaml` (`CODECOV_MINIMUM`, `CODECOV_TEST_MINIMUM`)
 - Add integration test suite
 - Add mutation tests (Stryker)
 - Refactor test fixtures

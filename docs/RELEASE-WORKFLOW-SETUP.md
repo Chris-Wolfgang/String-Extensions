@@ -7,7 +7,7 @@ This guide explains how to configure a repository to use the standard `release.y
 The release workflow triggers when you **publish a GitHub Release** and implements a comprehensive validation and automatic deployment process that:
 - ✅ Checks the release tag matches a `<Version>` (or `<PackageVersion>`) declared in `src/`
 - ✅ Tests all target frameworks per test project on Windows
-- ✅ Enforces the coverage gates (90 % line coverage for `src/`, 100 % for `tests/`)
+- ✅ Enforces the coverage gates (line coverage per assembly: `CODECOV_MINIMUM` for `src/`, `CODECOV_TEST_MINIMUM` for `tests/`, both set at the top of `release.yaml`)
 - ✅ Validates NuGet package integrity with smoke tests and generates a CycloneDX SBOM
 - ✅ Builds the DocFX documentation before publishing, so a docs failure blocks the package
 - ✅ Records a SLSA build-provenance attestation for every package (`gh attestation verify`)
@@ -88,7 +88,7 @@ Ensure the following settings are enabled:
 1. **validate-release** (3-10 minutes, Windows)
    - Checks the tag against the `<Version>` / `<PackageVersion>` values found in `src/`
    - Runs every target framework of every test project with coverage
-   - Enforces the coverage gates (90 % `src/`, 100 % `tests/`) and uploads the report
+   - Enforces the coverage gates (`CODECOV_MINIMUM` and `CODECOV_TEST_MINIMUM`) and uploads the report
 
 2. **pack-and-validate** (2-5 minutes, Windows)
    - Generates `THIRD-PARTY-NOTICES.md` per src project (`scripts/third-party-notices.ps1`: the package's transitive NuGet closure, build-time-only packages omitted) into `obj/`, which `Directory.Build.props` packs into the package root
@@ -149,7 +149,7 @@ Ensure the following settings are enabled:
 **Problem:** The workflow fails at "Verify coverage threshold".
 
 **Solution:**
-1. Review the `CoverageReport/Summary.txt` artifact — the gate is per assembly: 90 % for `src/`, 100 % for `tests/` (test code that never runs is dead code)
+1. Review the `CoverageReport/Summary.txt` artifact — the gate is per assembly: `CODECOV_MINIMUM` for `src/`, `CODECOV_TEST_MINIMUM` for `tests/`, both set at the top of `release.yaml` (test code that never runs is dead code)
 2. Add tests for the uncovered paths, or delete unreachable test helpers
 3. Ensure tests actually run on every framework — a framework with zero tests fails on its own
 4. Push the fix, then re-publish the release (or re-run the workflow from the Actions tab)
@@ -200,7 +200,7 @@ Before publishing a production GitHub Release (for example `v1.0.0`):
 │  • Tag == a <Version> / <PackageVersion> under src/           │
 │  • Restore & Build (Release)                                 │
 │  • Test every TFM of every test project, with coverage       │
-│  • Coverage gates: 90 % src, 100 % tests                     │
+│  • Coverage gates for src and tests                          │
 └──────────────────────────────────────────────────────────────┘
                             │
                             ▼ (only if tests pass)
