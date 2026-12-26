@@ -4,7 +4,8 @@
 
 - **Substring helpers:** `Left` and `Right` return the first or last N characters. They clamp the length (a string shorter than N is returned unchanged) and return `null` for a `null` input.
 - **Center padding:** `PadCenter` centers a string within a total width, padding both sides with spaces or a character you choose. When the padding is uneven, the extra character goes on the right.
-- **Case conversions:** `ToCamelCase`, `ToKebabCase`, `ToPascalCase`, `ToSnakeCase` and `ToTitleCase`.
+- **Case conversions:** `ToCamelCase`, `ToKebabCase`, `ToPascalCase`, `ToSnakeCase` and `ToTitleCase`. All but `ToTitleCase` have an overload that takes your own word rules (`CaseConversionOptions`).
+- **Word splitting:** `SplitWords` returns the words the case conversions find in a string.
 
 The package is published on NuGet as [`Wolfgang.Extensions.String`](https://www.nuget.org/packages/Wolfgang.Extensions.String) and targets .NET Framework 4.6.2, .NET Standard 2.0, .NET 8.0 and .NET 10.0.
 

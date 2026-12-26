@@ -41,15 +41,15 @@ Console.WriteLine(input.ToTitleCase());   // "User Login Count"
 |--------|---------|-------------|
 | `Left(this string? s, int length)` | `string?` | The leftmost `length` characters; the whole string when it is shorter; `null` for a `null` input. |
 | `Right(this string? s, int length)` | `string?` | The rightmost `length` characters; the whole string when it is shorter; `null` for a `null` input. |
-| `PadCenter(this string, int totalWidth)` | `string` | Centers the string within `totalWidth`, padding both sides with spaces; the extra character goes on the right. |
-| `PadCenter(this string, int totalWidth, char paddingChar)` | `string` | As above, padding with `paddingChar`. |
-| `ToCamelCase(this string)` | `string` | `camelCase`: `"User login-count"` is `userLoginCount`. |
-| `ToKebabCase(this string)` | `string` | `kebab-case`: `"UserLoginCount"` is `user-login-count`. |
-| `ToPascalCase(this string)` | `string` | `PascalCase`: `"user_login_count"` is `UserLoginCount`. |
-| `ToSnakeCase(this string)` | `string` | `snake_case`: `"UserLoginCount"` is `user_login_count`. |
-| `ToTitleCase(this string)` | `string` | `Title Case` with the current culture's `TextInfo.ToTitleCase`. |
-| `ToCamelCase` / `ToKebabCase` / `ToPascalCase` / `ToSnakeCase(this string, CaseConversionOptions)` | `string` | The same conversion with the word rules taken from the options. |
-| `SplitWords(this string)` / `SplitWords(this string, CaseConversionOptions)` | `IEnumerable<string>` | The words of the string by the rules the conversions use. |
+| `PadCenter(this string? s, int totalWidth)` | `string?` | Centers the string within `totalWidth`, padding both sides with spaces; the extra character goes on the right. |
+| `PadCenter(this string? s, int totalWidth, char paddingChar)` | `string?` | As above, padding with `paddingChar`. |
+| `ToCamelCase(this string? s)` | `string?` | `camelCase`: `"User login-count"` is `userLoginCount`. |
+| `ToKebabCase(this string? s)` | `string?` | `kebab-case`: `"UserLoginCount"` is `user-login-count`. |
+| `ToPascalCase(this string? s)` | `string?` | `PascalCase`: `"user_login_count"` is `UserLoginCount`. |
+| `ToSnakeCase(this string? s)` | `string?` | `snake_case`: `"UserLoginCount"` is `user_login_count`. |
+| `ToTitleCase(this string? s)` | `string?` | `Title Case` with the current culture's `TextInfo.ToTitleCase`. |
+| `ToCamelCase` / `ToKebabCase` / `ToPascalCase` / `ToSnakeCase(this string? s, CaseConversionOptions options)` | `string?` | The same conversion with the word rules taken from the options. |
+| `SplitWords(this string? s)` / `SplitWords(this string? s, CaseConversionOptions options)` | `IEnumerable<string>` | The words of the string by the rules the conversions use. |
 
 Every method accepts a `null` string: `Left`, `Right`, `PadCenter` and the `ToXxxCase` methods return `null`, and `SplitWords` returns an empty sequence. `Left`, `Right` and `PadCenter` throw `ArgumentOutOfRangeException` for a negative length or width, and a `null` `CaseConversionOptions` throws `ArgumentNullException`.
 

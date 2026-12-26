@@ -1,6 +1,6 @@
 # Wolfgang.Extensions.String
 
-A collection of extension methods for `string` — substring helpers (`Left` / `Right`), center-padding (`PadCenter`), and case conversions (`ToCamelCase` / `ToKebabCase` / `ToPascalCase` / `ToSnakeCase` / `ToTitleCase`).
+A collection of extension methods for `string` — substring helpers (`Left` / `Right`), center-padding (`PadCenter`), word splitting (`SplitWords`), and case conversions (`ToCamelCase` / `ToKebabCase` / `ToPascalCase` / `ToSnakeCase` / `ToTitleCase`).
 
 [![NuGet](https://img.shields.io/nuget/v/Wolfgang.Extensions.String.svg?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Wolfgang.Extensions.String)
 [![NuGet downloads](https://img.shields.io/nuget/dt/Wolfgang.Extensions.String.svg?logo=nuget&label=downloads)](https://www.nuget.org/packages/Wolfgang.Extensions.String)
@@ -78,16 +78,16 @@ authoritative list (kept in sync with source on every release), see the
 |--------|---------|-------------|
 | `Left(this string? s, int length)` | `string?` | Returns the leftmost `length` characters. Returns the whole string when it is shorter than `length`; returns `null` for a `null` input. |
 | `Right(this string? s, int length)` | `string?` | Returns the rightmost `length` characters. Returns the whole string when it is shorter than `length`; returns `null` for a `null` input. |
-| `PadCenter(this string, int totalWidth)` | `string` | Centers the string within `totalWidth`, padding both sides with spaces. When padding is uneven the extra character goes on the right. Returns the original string instance (no copy) when it is already at least `totalWidth` long. |
-| `PadCenter(this string, int totalWidth, char paddingChar)` | `string` | As above, padding with `paddingChar` instead of spaces. |
-| `ToCamelCase(this string)` | `string` | Converts to `camelCase`: the words run together, the first in lower case and each later one capitalized. `"User login-count"` and `"UserLoginCount"` are both `userLoginCount`. |
-| `ToKebabCase(this string)` | `string` | Converts to `kebab-case`: the words in lower case with one dash between them. `"UserLoginCount"` and `" user  login_count! "` are both `user-login-count`. |
-| `ToPascalCase(this string)` | `string` | Converts to `PascalCase`: the words run together, each capitalized. `"user_login_count"` and `"userLoginCount"` are both `UserLoginCount`. |
-| `ToSnakeCase(this string)` | `string` | Converts to `snake_case`: the words in lower case with one underscore between them. `"UserLoginCount"` and `" user  login-count! "` are both `user_login_count`. |
-| `ToTitleCase(this string)` | `string` | Converts to `Title Case`, preserving spaces and punctuation. Delegates to `TextInfo.ToTitleCase` using the current culture. |
-| `ToCamelCase` / `ToKebabCase` / `ToPascalCase` / `ToSnakeCase(this string, CaseConversionOptions)` | `string` | The same conversion with the word rules taken from the options: keep punctuation, choose what divides words, preserve acronyms, or supply your own word splitter. |
-| `SplitWords(this string)` | `IEnumerable<string>` | The words of the string by the rules the conversions use, in order and in their original casing. |
-| `SplitWords(this string, CaseConversionOptions)` | `IEnumerable<string>` | The words of the string by the rules in the options. |
+| `PadCenter(this string? s, int totalWidth)` | `string?` | Centers the string within `totalWidth`, padding both sides with spaces. When padding is uneven the extra character goes on the right. Returns the original string instance (no copy) when it is already at least `totalWidth` long. |
+| `PadCenter(this string? s, int totalWidth, char paddingChar)` | `string?` | As above, padding with `paddingChar` instead of spaces. |
+| `ToCamelCase(this string? s)` | `string?` | Converts to `camelCase`: the words run together, the first in lower case and each later one capitalized. `"User login-count"` and `"UserLoginCount"` are both `userLoginCount`. |
+| `ToKebabCase(this string? s)` | `string?` | Converts to `kebab-case`: the words in lower case with one dash between them. `"UserLoginCount"` and `" user  login_count! "` are both `user-login-count`. |
+| `ToPascalCase(this string? s)` | `string?` | Converts to `PascalCase`: the words run together, each capitalized. `"user_login_count"` and `"userLoginCount"` are both `UserLoginCount`. |
+| `ToSnakeCase(this string? s)` | `string?` | Converts to `snake_case`: the words in lower case with one underscore between them. `"UserLoginCount"` and `" user  login-count! "` are both `user_login_count`. |
+| `ToTitleCase(this string? s)` | `string?` | Converts to `Title Case`, preserving spaces and punctuation. Delegates to `TextInfo.ToTitleCase` using the current culture. |
+| `ToCamelCase` / `ToKebabCase` / `ToPascalCase` / `ToSnakeCase(this string? s, CaseConversionOptions options)` | `string?` | The same conversion with the word rules taken from the options: keep punctuation, choose what divides words, preserve acronyms, or supply your own word splitter. |
+| `SplitWords(this string? s)` | `IEnumerable<string>` | The words of the string by the rules the conversions use, in order and in their original casing. |
+| `SplitWords(this string? s, CaseConversionOptions options)` | `IEnumerable<string>` | The words of the string by the rules in the options. |
 
 `Left` / `Right` clamp a length longer than the string. Every method accepts a `null` string: `Left`, `Right`, `PadCenter` and the `ToXxxCase` methods return `null`, and `SplitWords` returns an empty sequence. `Left`, `Right` and `PadCenter` throw `ArgumentOutOfRangeException` for a negative length or width, even for a `null` string, and a `null` `CaseConversionOptions` throws `ArgumentNullException`.
 
