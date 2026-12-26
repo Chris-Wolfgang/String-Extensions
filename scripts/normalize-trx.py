@@ -22,7 +22,7 @@ from __future__ import annotations
 import sys
 import xml.etree.ElementTree as ET
 
-TRX_NS = "{http://microsoft.com/schemas/VisualStudio/TeamTest/2010}"
+TRX_NS = "{http://microsoft.com/schemas/VisualStudio/TeamTest/2010}"  # DevSkim: ignore DS137138 - an XML namespace name, never fetched
 
 
 def main() -> int:
