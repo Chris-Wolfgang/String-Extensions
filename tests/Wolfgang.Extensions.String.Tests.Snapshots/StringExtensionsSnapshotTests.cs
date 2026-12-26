@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -10,7 +11,7 @@ using Xunit;
 namespace Wolfgang.Extensions.String.Tests.Snapshots;
 
 /// <summary>
-/// Snapshot tests: each test renders one method's output over <see cref="Corpus"/> as a text table and
+/// Snapshot tests: each test renders the output of one or more methods over <see cref="Corpus"/> as a text table and
 /// verifies it against <c>Snapshots/StringExtensionsSnapshotTests.&lt;Test&gt;.verified.txt</c>. Inputs
 /// and outputs are written with every non-printable, non-ASCII or separator character escaped as
 /// <c>\uXXXX</c>, so a change in white space or casing of a single character is visible in the diff.
@@ -24,7 +25,8 @@ public class StringExtensionsSnapshotTests
     // Covers: empty, single char, mixed case, upper case, leading/trailing/repeated spaces, tab and
     // newline (control characters), NO-BREAK SPACE and EM SPACE (Zs), LINE and PARAGRAPH SEPARATOR (Zl, Zp),
     // Turkish dotted/dotless i, ASCII words starting with i (tr-TR title-cases them to U+0130),
-    // sharp s, digits, punctuation and a surrogate pair.
+    // sharp s, digits, punctuation, a surrogate pair, an acronym and a digit inside identifiers, and
+    // brackets, an apostrophe and the snake and kebab delimiters.
     private static readonly string[] Corpus =
     [
         "",
@@ -41,9 +43,22 @@ public class StringExtensionsSnapshotTests
         "stra\u00DFe ma\u00DF",
         "istanbul is in italy",
         "123 numbers 456",
-        "punctuation, stays; here!",
+        "comma, semicolon; exclamation!",
         "emoji \U0001F600 face",
+        "SKUCode Line2Qty",
+        "(hello) don't user_login-count",
     ];
+
+
+
+    // One set of options for each setting that changes how the words are found or cased. The name is
+    // the parameter in the snapshot's file name.
+    private static readonly Dictionary<string, CaseConversionOptions> OptionSets = new(StringComparer.Ordinal)
+    {
+        ["keep-punctuation"] = new() { Punctuation = PunctuationHandling.Keep },
+        ["preserve-acronyms"] = new() { Acronyms = AcronymHandling.Preserve },
+        ["no-case-changes"] = new() { Boundaries = WordBoundaries.All & ~WordBoundaries.CaseChanges },
+    };
 
 
 
@@ -106,6 +121,40 @@ public class StringExtensionsSnapshotTests
 
 
     [Theory]
+    [InlineData("keep-punctuation")]
+    [InlineData("preserve-acronyms")]
+    [InlineData("no-case-changes")]
+    public Task Options_over_the_corpus(string options)
+    {
+        var set = OptionSets[options];
+
+        return Verify
+        (
+            Table
+            (
+                s => new[]
+                {
+                    $"ToCamelCase = {Show(s.ToCamelCase(set))}",
+                    $"ToKebabCase = {Show(s.ToKebabCase(set))}",
+                    $"ToPascalCase = {Show(s.ToPascalCase(set))}",
+                    $"ToSnakeCase = {Show(s.ToSnakeCase(set))}",
+                    $"SplitWords = {ShowWords(s.SplitWords(set))}",
+                }
+            )
+        ).UseParameters(options);
+    }
+
+
+
+    [Fact]
+    public Task SplitWords_over_the_corpus()
+    {
+        return Verify(Table(s => new[] { $"SplitWords = {ShowWords(s.SplitWords())}" }));
+    }
+
+
+
+    [Theory]
     [InlineData("en-US")]
     [InlineData("tr-TR")]
     [InlineData("")]
@@ -147,7 +196,7 @@ public class StringExtensionsSnapshotTests
 
     private static string Table
     (
-        Func<string, System.Collections.Generic.IEnumerable<string>> render,
+        Func<string, IEnumerable<string>> render,
         Func<string, bool>? include = null
     )
     {
@@ -163,6 +212,10 @@ public class StringExtensionsSnapshotTests
 
         return builder.ToString();
     }
+
+
+
+    private static string ShowWords(IEnumerable<string> words) => $"[{string.Join(", ", words.Select(Show))}]";
 
 
 
