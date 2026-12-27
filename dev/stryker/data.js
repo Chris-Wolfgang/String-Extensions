@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797746951034,
+  "lastUpdate": 1798351699948,
   "repoUrl": "https://github.com/Chris-Wolfgang/String-Extensions",
   "entries": {
     "Mutation score": [
@@ -291,6 +291,33 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/72f511c3a5c38e07f47a1f70b81109a1e63a670c"
         },
         "date": 1797746947878,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.String.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]",
+            "email": "49699333+dependabot[bot]@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "bf58f7ad8ea176ab564e8e1744741ed056ad3794",
+          "message": "Bump the dotnet-dependencies group with 3 updates (#458)\n\nBumps dotnet-reportgenerator-globaltool from 5.6.3 to 5.6.4\nBumps jetbrains.resharper.globaltools from 2026.3.1 to 2026.3.2\nBumps Meziantou.Analyzer from 3.0.357 to 3.0.362\n\n---\nupdated-dependencies:\n- dependency-name: dotnet-reportgenerator-globaltool\n  dependency-version: 5.6.4\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: dotnet-dependencies\n- dependency-name: jetbrains.resharper.globaltools\n  dependency-version: 2026.3.2\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: dotnet-dependencies\n- dependency-name: Meziantou.Analyzer\n  dependency-version: 3.0.362\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: dotnet-dependencies\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: Chris Wolfgang <210299580+Chris-Wolfgang@users.noreply.github.com>",
+          "timestamp": "2026-12-25T01:22:37Z",
+          "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/bf58f7ad8ea176ab564e8e1744741ed056ad3794"
+        },
+        "date": 1798351696883,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
