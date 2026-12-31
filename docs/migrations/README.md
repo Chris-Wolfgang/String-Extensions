@@ -13,6 +13,7 @@ The template in [TEMPLATE-major-version-migration.md](TEMPLATE-major-version-mig
 ## Index
 
 - [v0.1 to v0.2](v0.1-to-v0.2.md): the four case conversions split words by one shared rule.
+- [v0.2 to v0.3](v0.2-to-v0.3.md): every method accepts a `null` string instead of throwing. Written after the release.
 
 ## Before 1.0
 
