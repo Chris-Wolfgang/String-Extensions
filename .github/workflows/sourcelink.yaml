@@ -18,7 +18,7 @@ name: SourceLink
 # shipped inside the .snupkg, so this covers the symbol-package path too.
 #
 # Runs on PRs so a SourceLink regression is caught before it can ship, using the
-# PR's pushed commit (whose raw URLs resolve on GitHub).
+# PR's merge commit (refs/pull/<N>/merge, whose raw URLs resolve on GitHub).
 
 on:
   pull_request:
