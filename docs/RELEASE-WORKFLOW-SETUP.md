@@ -99,14 +99,16 @@ Ensure the following settings are enabled:
 3. **verify-docs-build** (Windows) — skipped when there is no `docfx_project/docfx.json`
    - Builds the DocFX site without deploying, so a docs error blocks the package instead of landing after it
 
-4. **publish-nuget** (1-2 minutes, Windows) — only when packages were produced
+4. **aot-smoke** — calls `aot-smoke.yaml`: publishes every `PublishAot` project as a native binary from the tagged commit and runs it, on linux-x64 and linux-arm64. A failure blocks the package
+
+5. **publish-nuget** (1-2 minutes, Windows) — only when packages were produced, and only after `verify-docs-build` and `aot-smoke` passed
    - `actions/attest-build-provenance` signs a SLSA provenance attestation for each `.nupkg` (recorded under the repo's Attestations; verify with `gh attestation verify <pkg>.nupkg --repo <owner>/<repo> --signer-workflow <owner>/<repo>/.github/workflows/release.yaml`)
    - `NuGet/login` mints a short-lived key via OIDC trusted publishing
    - `dotnet nuget push --skip-duplicate` for every `.nupkg`
 
-5. **trigger-docs** — calls `docfx.yaml` to build and deploy the versioned docs to `gh-pages`
+6. **trigger-docs** — after the package is published, calls `docfx.yaml` to build and deploy the versioned docs to `gh-pages`. A release that fails before or during publishing deploys no docs. A prerelease is deployed to `versions/<tag>/` only: it does not replace the site root or `versions/latest/`, and is not added to the version picker
 
-6. **update-release-artifacts** — attaches the `.nupkg` / `.snupkg` / `.bom.json` files and the zipped coverage report to the GitHub Release with `gh release upload`
+7. **update-release-artifacts** — attaches the `.nupkg` / `.snupkg` / `.bom.json` files and the zipped coverage report to the GitHub Release with `gh release upload`
 
 ### Monitoring the Workflow
 
@@ -213,16 +215,22 @@ Before publishing a production GitHub Release (for example `v1.0.0`):
               │                                  │
               ▼                                  ▼
 ┌────────────────────────────┐    ┌────────────────────────────┐
-│  verify-docs-build         │    │  trigger-docs → docfx.yaml │
+│  verify-docs-build         │    │  aot-smoke → aot-smoke.yaml│
 │  DocFX build, no deploy    │    │  (after validate-release)  │
-└────────────────────────────┘    │  versioned deploy to       │
-              │                   │  gh-pages                  │
-              ▼ (only if docs build)└──────────────────────────┘
+└────────────────────────────┘    │  native publish and run    │
+              │                   └────────────────────────────┘
+              ▼ (only if both pass)              │
 ┌──────────────────────────────────────────────────────────────┐
 │  publish-nuget (Windows)                                     │
 │  • SLSA build-provenance attestation per .nupkg              │
 │  • NuGet/login (OIDC trusted publishing)                     │
 │  • dotnet nuget push --skip-duplicate                        │
+└──────────────────────────────────────────────────────────────┘
+                            │
+                            ▼ (only if published)
+┌──────────────────────────────────────────────────────────────┐
+│  trigger-docs → docfx.yaml                                   │
+│  versioned deploy to gh-pages; a prerelease is not latest    │
 └──────────────────────────────────────────────────────────────┘
                             │
                             ▼
