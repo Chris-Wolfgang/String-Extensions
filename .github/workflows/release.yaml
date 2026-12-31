@@ -816,10 +816,21 @@ jobs:
           }
           Write-Host "Documentation built successfully - release may proceed"
 
+  # Publish and run every PublishAot project as a native binary from the tagged commit, so a
+  # package that declares IsAotCompatible is not published from a commit where that no longer
+  # holds (main moved after the last pull request run, or a merge that bypassed the check).
+  # Same workflow and jobs as the pull request check.
+  aot-smoke:
+    name: AOT smoke at the tagged commit
+    needs: validate-release
+    permissions:
+      contents: read
+    uses: ./.github/workflows/aot-smoke.yaml  # zizmor: ignore[self-repository]
+
   # Publish to NuGet (only if validation passed)
   publish-nuget:
     name: Publish to NuGet.org
-    needs: [pack-and-validate, verify-docs-build]
+    needs: [pack-and-validate, verify-docs-build, aot-smoke]
     if: needs.pack-and-validate.outputs.has-packages == 'true'
     runs-on: windows-latest
     permissions:
