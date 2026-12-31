@@ -1,6 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
+using System.Reflection;
 using System.Text;
+using System.Xml.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Xunit.Abstractions;
@@ -39,18 +41,65 @@ public sealed class DocExampleRotTests
 
 
     [Fact]
-    public void at_least_one_example_was_extracted()
+    public void Every_public_method_and_the_options_class_has_a_code_example()
     {
-        // Floor guard — a broken extractor would silently yield zero examples,
-        // and a vacuously-passing Theory would look green. Explicitly assert
-        // that the scan found the examples we know exist in the src project.
-        var count = DocExampleSource.Extract().Count();
-        Assert.True
+        var documented = GeneratedDocumentation.MembersWithACodeExample();
+
+        Assert.All
         (
-            count >= 9,
-            $"Expected at least 9 <example> blocks (one per public method) in the src project; extractor found {count}."
+            typeof(StringExtensions)
+                .GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly)
+                .GroupBy(m => $"M:{typeof(StringExtensions).FullName}.{m.Name}(", StringComparer.Ordinal),
+            overloads => Assert.Equal
+            (
+                overloads.Count(),
+                documented.Count(id => id.StartsWith(overloads.Key, StringComparison.Ordinal))
+            )
+        );
+
+        Assert.Contains($"T:{typeof(CaseConversionOptions).FullName}", documented);
+    }
+
+
+    [Fact]
+    public void The_extractor_finds_every_code_example_in_the_generated_documentation()
+    {
+        // The extractor reads the source line by line, so an example written in a shape it does not
+        // know is left out without an error, and the theory above just runs fewer cases. The
+        // compiler's own XML documentation file says how many examples there are.
+        Assert.Equal
+        (
+            GeneratedDocumentation.CodeExampleCount(),
+            DocExampleSource.Extract().Count()
         );
     }
+}
+
+
+/// <summary>
+/// Reads the XML documentation file the compiler writes for the library, which the build copies next
+/// to the library in the test output.
+/// </summary>
+internal static class GeneratedDocumentation
+{
+    public static IReadOnlyList<string> MembersWithACodeExample() =>
+        Members()
+            .Where(m => m.Elements("example").Elements("code").Any())
+            .Select(m => (string)m.Attribute("name")!)
+            .ToArray();
+
+
+    public static int CodeExampleCount() =>
+        Members()
+            .Elements("example")
+            .Elements("code")
+            .Count();
+
+
+    private static IEnumerable<XElement> Members() =>
+        XDocument
+            .Load(Path.ChangeExtension(typeof(StringExtensions).Assembly.Location, ".xml"))
+            .Descendants("member");
 }
 
 
