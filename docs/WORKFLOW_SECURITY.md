@@ -41,16 +41,19 @@ on:
 **Protected files** — everything that shapes what CI checks:
 - `.github/workflows/*.yml` / `*.yaml` — the workflows themselves
 - `.editorconfig` (root and nested), `*.globalconfig`, `*.ruleset`, `*.DotSettings` — analyzer and InspectCode severities
-- `Directory.Build.props`, `Directory.Build.targets`, `BannedSymbols.txt` — build properties and banned-API rules
-- `coverlet.runsettings` — coverage collection (exclusions, instrumentation)
+- `Directory.Build.props`, `Directory.Build.targets`, `Directory.Packages.props`, `NuGet.config`, `BannedSymbols.txt`, in any folder — build properties, package versions and sources, and banned-API rules. MSBuild and NuGet use the nearest one, so a copy under `src/` or `tests/` replaces the root file for that folder
+- `global.json`, in any folder — the SDK pin
+- `coverlet.runsettings`, in any folder — coverage collection (exclusions, instrumentation)
+- `stryker-config.json`, in any folder — the mutation-score thresholds
+- `.semgrepignore` — what the Semgrep scan skips
+- `.github/requirements/*` — the hash-pinned Python dependencies CI installs and then runs (zizmor, semgrep)
+- `.github/dependabot.yml` — which dependencies are updated, and how
 - `.config/dotnet-tools.json` — the pinned versions of every CI tool (`dotnet tool restore`); a PR must not be able to redirect which tool code CI executes
 - `.github/license-audit/*.json` — license-audit policy (allow-list, ignored packages, URL mappings, overrides), read by `license-audit.yaml`
 - `.gitleaks.toml` — secrets-scan rules and allowlist
 - `scripts/changelog.ps1`, `scripts/tfm-parity.ps1`, `scripts/build-pr.ps1`, `scripts/third-party-notices.ps1` — the CI scripts `pr.yaml` and `license-audit.yaml` run from the PR's tree
 
-Not yet guarded in this repository: `.github/requirements/*`, the hash-pinned Python dependencies CI installs and then executes (zizmor, semgrep). repo-template's guard covers them; this repository's `protected-files.yaml` predates that change, so a PR that edits them is reviewed like any other file until the guard is re-synced.
-
-Wildcards are matched case-insensitively (Windows and ReSharper resolve `foo.dotsettings` and `foo.DotSettings` to the same file). Renames count for both the old and the new name; deletions count.
+Wildcards and the names matched in any folder are compared case-insensitively (Windows and ReSharper resolve `foo.dotsettings` and `foo.DotSettings` to the same file). Renames count for both the old and the new name; deletions count.
 
 **Why the mixed-PR rule still exists.** Under `pull_request` a mixed PR *is* fully validated — the PR's config applies to the PR's code — so the old "validated against stale config" argument is gone. The rule stays for reviewability: a weakened `.editorconfig` hidden among forty code files is exactly the change that must not slip through, and forcing it into a PR of its own makes it the only thing the reviewer looks at.
 
