@@ -6,8 +6,9 @@
 .DESCRIPTION
     Checks that the root of origin/gh-pages contains index.html, versions.json and
     .nojekyll, that versions.json is correctly structured, that every referenced
-    version folder exists with an index.html, and that no known stale DocFX root
-    artifacts remain.
+    version folder exists with an index.html, that the links on the latest landing page
+    and in its navigation have a target, and that the root holds nothing left over from
+    an earlier deploy.
 
     Inspects a detached temporary worktree of origin/gh-pages so it validates what
     is actually deployed, not a stale local branch.
@@ -277,26 +278,61 @@ try {
         }
     }
 
-    # ------------------------------------------------------------------
-    # 5. Check for known stale DocFX root artifacts
-    # ------------------------------------------------------------------
-    Write-Host ""
-    Write-Host "5. Checking for stale DocFX root artifacts..."
+    # The landing page and the navigation (toc.html) of the latest docs link to the generated API
+    # pages. DocFX does not fail on a link to a page it did not generate, so check the relative
+    # links here. Older versions are not checked: they cannot be fixed.
+    $latestDir = Join-Path $workDir 'versions/latest'
+    foreach ($page in 'index.html', 'toc.html') {
+        $pagePath = Join-Path $latestDir $page
+        if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) {
+            Write-Fail "versions/latest/$page is MISSING, so its links cannot be checked"
+            continue
+        }
 
-    # 'public/' is a DocFX build artifact that should never appear at the
-    # gh-pages root; its presence means a previous deploy did not clean up.
-    # A hard failure (the .sh this replaced only warned): a botched deploy
-    # must not validate as good.
-    $stalePatterns = @('public')
-    $foundStale = $false
-    foreach ($p in $stalePatterns) {
-        if (Test-Path (Join-Path $workDir $p)) {
-            Write-Fail "Stale DocFX artifact at the gh-pages root: '$p' - a previous deploy did not clean up"
-            $foundStale = $true
+        # Skip absolute URLs, root-relative paths and links within the page.
+        $targets = @(
+            [regex]::Matches((Get-Content -LiteralPath $pagePath -Raw), 'href="(?<target>[^"]+)"') |
+                ForEach-Object { [System.Net.WebUtility]::HtmlDecode($_.Groups['target'].Value) } |
+                Where-Object { $_ -notmatch '^([a-z][a-z0-9+.-]*:|/|#)' } |
+                ForEach-Object { [uri]::UnescapeDataString(($_ -split '[?#]')[0]) } |
+                Sort-Object -Unique
+        )
+        $broken = @($targets | Where-Object { -not (Test-Path -LiteralPath (Join-Path $latestDir $_)) })
+        if ($targets.Count -eq 0) {
+            Write-Fail "versions/latest/$page has no relative links, so the page was not generated correctly"
+        }
+        elseif ($broken.Count -gt 0) {
+            foreach ($b in $broken) { Write-Fail "versions/latest/$page links to '$b', which does not exist" }
+        }
+        else {
+            Write-Pass "All $($targets.Count) relative links in versions/latest/$page have a target"
         }
     }
-    if (-not $foundStale) {
-        Write-Pass "No known stale DocFX artifacts found at root"
+
+    # ------------------------------------------------------------------
+    # 5. Check for stale artifacts at the root
+    # ------------------------------------------------------------------
+    Write-Host ""
+    Write-Host "5. Checking for stale root artifacts..."
+
+    # docfx.yaml deploys the same DocFX output to versions/latest/ and to the root, public/
+    # included, and clears everything else from the root first except the entries below. So a
+    # root entry that is neither preserved nor in versions/latest/ was left by an earlier
+    # deploy. Keep $preserved in step with the root cleanup in docfx.yaml. A hard failure: a
+    # botched deploy must not validate as good.
+    $preserved = @('.git', 'CNAME', '.nojekyll', 'versions', 'dev')
+    if (-not (Test-Path -LiteralPath $latestDir -PathType Container)) {
+        Write-Fail "versions/latest/ is MISSING, so the root cannot be checked for stale artifacts (and the root page redirects there)"
+    }
+    else {
+        $expected = $preserved + @(Get-ChildItem -LiteralPath $latestDir -Force | ForEach-Object { $_.Name })
+        $stale = @(Get-ChildItem -LiteralPath $workDir -Force | ForEach-Object { $_.Name } | Where-Object { $_ -cnotin $expected })
+        foreach ($name in $stale) {
+            Write-Fail "Stale artifact at the gh-pages root: '$name' is not in versions/latest/ - a previous deploy did not clean up"
+        }
+        if ($stale.Count -eq 0) {
+            Write-Pass "No stale artifacts found at root"
+        }
     }
 }
 finally {

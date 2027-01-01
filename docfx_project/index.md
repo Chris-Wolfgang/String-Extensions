@@ -41,6 +41,6 @@ dotnet add package Wolfgang.Extensions.String
 
 ## Where to next
 
-- **[Documentation](docs/introduction.html)** — concepts, setup, and getting-started walkthrough
-- **[API Reference](api/index.html)** — full member listing generated from XML doc comments
+- **[Documentation](docs/introduction.md)** — concepts, setup, and getting-started walkthrough
+- **[API Reference](xref:Wolfgang.Extensions.String)** — full member listing generated from XML doc comments
 - **[GitHub repository](https://github.com/Chris-Wolfgang/String-Extensions)** — source, issues, releases
