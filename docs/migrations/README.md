@@ -21,6 +21,6 @@ Pre-1.0, a breaking change rides on a **minor** bump (`changelog/unreleased/READ
 ## Release-PR checklist for a breaking release
 
 - The guide is added in the same PR, from the template.
-- `<AssemblyVersion>` is bumped in the same PR ([ADR-0001](../adr/0001-pin-assemblyversion-at-1-0-0-0.md)); a breaking change must not ship under the old binding identity.
+- `<AssemblyVersion>` is bumped in the same PR only for a MAJOR release ([ADR-0001](../adr/0001-pin-assemblyversion-at-1-0-0-0.md)), so that the break does not ship under the old binding identity. A breaking 0.x minor keeps `1.0.0.0`, as 0.2.0 and 0.3.0 did; its guide says so.
 - Each intentional binary break has a `CompatibilitySuppressions.xml` entry for PackageValidation, and `PublicAPI.Shipped.txt` is updated.
 - The GitHub Release notes link the guide.
