@@ -121,7 +121,7 @@ jobs:
           # A probe that cannot answer must FAIL, never quietly mean "no". In
           # DateTime-Extensions#569 every suite was skipped because the probe failed fast in
           # CI, its stderr went to $null, and the empty output read as "not a test project" -
-          # only the zero-tests guard stopped an untested package from being published.
+          # only the "No test projects found" check below stopped an untested package from being published.
           $testProjects = @()
           foreach ($candidate in $candidates) {
             $declared = $null
@@ -158,6 +158,19 @@ jobs:
           if ($testProjects.Count -eq 0) {
             Write-Error "❌ No test projects found - release requires tests to validate quality"
             exit 1
+          }
+
+          # `dotnet test` exits 0 when the runner finds NO tests ("No test is available in
+          # ..."), so an exit code alone would publish a package whose TFM was never tested.
+          # Same matcher as pr.yaml: vstest prints "Total: N" at verbosity=minimal and
+          # "Total tests: N" at verbosity=normal; MTP prints "total: N".
+          function Assert-TestsRan([string]$LogPath, [string]$ProjectPath, [string]$Framework) {
+            $testOutput = [string](Get-Content $LogPath -Raw)  # an empty log must not read as a match
+            Remove-Item $LogPath -Force -ErrorAction SilentlyContinue
+            if ($testOutput -match 'No test is available' -or $testOutput -notmatch '(?i)total( tests)?:\s*[1-9][0-9]*') {
+              Write-Host "::error file=${ProjectPath}::Zero tests ran for $Framework — the test adapter found nothing to execute (missing/incompatible xunit.runner.visualstudio for this TFM?). dotnet test exits 0 in this case, so this guard fails the job instead."
+              exit 1
+            }
           }
 
           foreach ($testProj in $testProjects) {
@@ -266,6 +279,7 @@ jobs:
 
                 # When framework cannot be determined, run tests once without specifying --framework.
                 # Collect coverage in this case to avoid missing data due to unknown TFM.
+                $testLog = [System.IO.Path]::GetTempFileName()
                 dotnet test $testProj.FullName `
                   --configuration Release `
                   --no-build `
@@ -273,17 +287,20 @@ jobs:
                   --collect:"XPlat Code Coverage" `
                   --settings coverlet.runsettings `
                   --results-directory "./TestResults" `
-                  --logger "console;verbosity=minimal"
+                  --logger "console;verbosity=minimal" 2>&1 | Tee-Object -FilePath $testLog
 
                 if ($LASTEXITCODE -ne 0) {
                   Write-Error "❌ Tests failed (no explicit TargetFramework) in $($testProj.Name)"
                   exit $LASTEXITCODE
                 }
+                Assert-TestsRan $testLog $testProj.FullName '(no explicit TargetFramework)'
 
                 continue
               }
 
               Write-Host "Testing framework: $fw" -ForegroundColor Yellow
+
+              $testLog = [System.IO.Path]::GetTempFileName()
 
               # Collect coverage only for .NET 5.0+ TFMs; still run tests for all frameworks
               # --settings coverlet.runsettings: the same coverage settings as pr.yaml, so the test
@@ -298,7 +315,7 @@ jobs:
                   --collect:"XPlat Code Coverage" `
                   --settings coverlet.runsettings `
                   --results-directory "./TestResults" `
-                  --logger "console;verbosity=minimal"
+                  --logger "console;verbosity=minimal" 2>&1 | Tee-Object -FilePath $testLog
               } else {
                 # For older frameworks (e.g., netstandard, net4x, net3x, etc.), run tests without coverage
                 dotnet test $testProj.FullName `
@@ -307,7 +324,7 @@ jobs:
                   --no-build `
                   --no-restore `
                   --results-directory "./TestResults" `
-                  --logger "console;verbosity=minimal"
+                  --logger "console;verbosity=minimal" 2>&1 | Tee-Object -FilePath $testLog
               }
 
               if ($LASTEXITCODE -ne 0) {
@@ -318,6 +335,7 @@ jobs:
                 }
                 exit $LASTEXITCODE
               }
+              Assert-TestsRan $testLog $testProj.FullName $fw
             }
             Write-Host ""
           }
@@ -798,10 +816,21 @@ jobs:
           }
           Write-Host "Documentation built successfully - release may proceed"
 
+  # Publish and run every PublishAot project as a native binary from the tagged commit, so a
+  # package that declares IsAotCompatible is not published from a commit where that no longer
+  # holds (main moved after the last pull request run, or a merge that bypassed the check).
+  # Same workflow and jobs as the pull request check.
+  aot-smoke:
+    name: AOT smoke at the tagged commit
+    needs: validate-release
+    permissions:
+      contents: read
+    uses: ./.github/workflows/aot-smoke.yaml  # zizmor: ignore[self-repository]
+
   # Publish to NuGet (only if validation passed)
   publish-nuget:
     name: Publish to NuGet.org
-    needs: [pack-and-validate, verify-docs-build]
+    needs: [pack-and-validate, verify-docs-build, aot-smoke]
     if: needs.pack-and-validate.outputs.has-packages == 'true'
     runs-on: windows-latest
     permissions:
@@ -888,9 +917,24 @@ jobs:
 
   # Build and deploy versioned documentation via the shared docfx workflow
   # Note: reusable workflow jobs called via `uses:` do not require `runs-on` in the caller
+  #
+  # Runs after the package is on NuGet.org, so a release that fails to pack, validate or
+  # publish does not leave the site showing documentation for a version nobody can install.
+  # A repository with no package (publish-nuget skipped because has-packages is not 'true')
+  # still deploys once every gate before publishing has passed. A skipped publish-nuget for
+  # any other reason means a gate failed, and nothing is deployed.
   trigger-docs:
     name: Build & Deploy Documentation
-    needs: validate-release
+    needs: [validate-release, pack-and-validate, verify-docs-build, aot-smoke, publish-nuget]
+    if: >-
+      ${{ !cancelled()
+          && needs.validate-release.result == 'success'
+          && needs.pack-and-validate.result == 'success'
+          && needs.verify-docs-build.result == 'success'
+          && needs.aot-smoke.result == 'success'
+          && (needs.publish-nuget.result == 'success'
+              || (needs.publish-nuget.result == 'skipped'
+                  && needs.pack-and-validate.outputs.has-packages != 'true')) }}
     permissions:
       contents: write  # Required by docfx.yaml to push to gh-pages branch
     # GitHub's `$/` self-repository syntax is preferred here, but actionlint
@@ -899,6 +943,10 @@ jobs:
     uses: ./.github/workflows/docfx.yaml  # zizmor: ignore[self-repository]
     with:
       version: ${{ github.event.release.tag_name }}
+      # A prerelease gets its own versions/<tag>/ folder but does not replace the site root
+      # and versions/latest/. Both signs count: the release's prerelease flag, and a SemVer
+      # prerelease suffix in the tag.
+      deploy_as_latest: ${{ !github.event.release.prerelease && !contains(github.event.release.tag_name, '-') }}
 
   # Attach NuGet packages and coverage report to the GitHub Release page
   update-release-artifacts:
