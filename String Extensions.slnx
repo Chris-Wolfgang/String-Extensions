@@ -74,6 +74,7 @@
     <File Path="docs/migrations/README.md" />
     <File Path="docs/migrations/TEMPLATE-major-version-migration.md" />
     <File Path="docs/migrations/v0.1-to-v0.2.md" />
+    <File Path="docs/migrations/v0.2-to-v0.3.md" />
   </Folder>
   <Folder Name="/.root/docs/review/">
     <File Path="docs/review/flows.md" />
