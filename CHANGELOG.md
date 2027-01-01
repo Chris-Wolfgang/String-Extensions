@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-31
+
+### Documentation
+
+- The method tables in the package readme and the README show that every method accepts a `null` string and which ones return `string?`. (#481)
+
+### Internal
+
+- `PackageValidationBaselineVersion` advances to 0.3.0 now that the release is on the NuGet CDN, so the next release validates its API surface against what actually shipped. (#415)
+- The comment on the case conversions' buffer gives the real reason for the stack or heap choice; no behaviour changes. (#478)
+
 ## [0.3.0] - 2026-12-07
 
 ### Breaking changes
