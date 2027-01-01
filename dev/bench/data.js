@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798825706967,
+  "lastUpdate": 1798831724607,
   "repoUrl": "https://github.com/Chris-Wolfgang/String-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -2208,6 +2208,102 @@ window.BENCHMARK_DATA = {
             "value": 15.771376063426336,
             "unit": "ns",
             "range": "± 0.06469568726368115"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "49cc4a06a87277749b8516fff15b4776f9eda2e1",
+          "message": "ci: bring the 0.3.1 cycle's workflow and CI configuration changes to main (#499)\n\n* ci: bring the workflow and CI configuration changes of the 0.3.1 cycle to main\n\nThe protected files of the develop cycle, taken as they are on develop: the\nseventeen changed workflows, the semgrep requirements (wcmatch 13.0.2) and\nscripts/build-pr.ps1. Split out so the release PR carries no protected file.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n* ci: leave the semgrep requirements to the release PR\n\nmain's guard does not yet treat .github/requirements as protected, so with them\nthis PR counts as mixed. They move to the release PR, which merges first.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T14:23:36-05:00",
+          "tree_id": "60a31159273dd34741c9961c62b3da0d6aa88217",
+          "url": "https://github.com/Chris-Wolfgang/String-Extensions/commit/49cc4a06a87277749b8516fff15b4776f9eda2e1"
+        },
+        "date": 1798831723638,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToTitleCase",
+            "value": 262.1953700383504,
+            "unit": "ns",
+            "range": "± 2.3721653882876605"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToCamelCase",
+            "value": 151.4052342971166,
+            "unit": "ns",
+            "range": "± 4.733352186088487"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToPascalCase",
+            "value": 148.89270067214966,
+            "unit": "ns",
+            "range": "± 1.3922129496937161"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToKebabCase",
+            "value": 147.19992303848267,
+            "unit": "ns",
+            "range": "± 0.45410619578482875"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.CasingBenchmarks.ToSnakeCase",
+            "value": 144.75171927611032,
+            "unit": "ns",
+            "range": "± 0.2804367305632725"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Substring_Left",
+            "value": 8.339807490507761,
+            "unit": "ns",
+            "range": "± 0.7610335024535829"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Left",
+            "value": 10.162227461735407,
+            "unit": "ns",
+            "range": "± 0.15868761317443258"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Substring_Right",
+            "value": 8.1204300497969,
+            "unit": "ns",
+            "range": "± 0.06986737582006412"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.LeftRightBenchmarks.Right",
+            "value": 10.18557078142961,
+            "unit": "ns",
+            "range": "± 0.21241443679995006"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.Manual_PadLeftPadRight",
+            "value": 32.97488657633463,
+            "unit": "ns",
+            "range": "± 0.21958921235626663"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.PadCenter",
+            "value": 19.667606463034947,
+            "unit": "ns",
+            "range": "± 0.08341040352449094"
+          },
+          {
+            "name": "Wolfgang.Extensions.String.Benchmarks.PadCenterBenchmarks.PadCenter_WithChar",
+            "value": 19.4007655531168,
+            "unit": "ns",
+            "range": "± 0.05263142185095376"
           }
         ]
       }
