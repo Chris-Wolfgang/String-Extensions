@@ -40,7 +40,7 @@ The workflow authenticates to NuGet.org with a short-lived token minted from the
 
 **Location:** Settings → Rules → Rulesets (or Settings → Branches → main)
 
-> **Note:** [repo-template](https://github.com/Chris-Wolfgang/repo-template) provides `scripts/Setup-BranchRuleset.ps1`, which creates the ruleset interactively (option `[1]` for single-developer mode, `[2]` for multi-developer mode) with the required checks below already listed; this repository does not carry a copy. `scripts/Fix-BranchRuleset.ps1` (present here) replaces the ruleset when a check name changes upstream (delete + recreate via Setup-BranchRuleset.ps1; it does not patch in place). The [repository baseline](https://github.com/Chris-Wolfgang/repo-template/blob/main/docs/repository-baseline.md) (items 9 and 10) is the audited standard.
+> **Note:** [repo-template](https://github.com/Chris-Wolfgang/repo-template) provides `scripts/Setup-BranchRuleset.ps1`, which creates the ruleset interactively (option `[1]` for single-developer mode, `[2]` for multi-developer mode) with the required checks below already listed; this repository does not carry a copy, nor `scripts/Fix-BranchRuleset.ps1`, which needs it. The [repository baseline](https://github.com/Chris-Wolfgang/repo-template/blob/main/docs/repository-baseline.md) (items 9 and 10) is the audited standard.
 
 Ensure the following settings are enabled:
 
