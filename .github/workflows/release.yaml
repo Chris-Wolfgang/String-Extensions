@@ -917,9 +917,24 @@ jobs:
 
   # Build and deploy versioned documentation via the shared docfx workflow
   # Note: reusable workflow jobs called via `uses:` do not require `runs-on` in the caller
+  #
+  # Runs after the package is on NuGet.org, so a release that fails to pack, validate or
+  # publish does not leave the site showing documentation for a version nobody can install.
+  # A repository with no package (publish-nuget skipped because has-packages is not 'true')
+  # still deploys once every gate before publishing has passed. A skipped publish-nuget for
+  # any other reason means a gate failed, and nothing is deployed.
   trigger-docs:
     name: Build & Deploy Documentation
-    needs: validate-release
+    needs: [validate-release, pack-and-validate, verify-docs-build, aot-smoke, publish-nuget]
+    if: >-
+      ${{ !cancelled()
+          && needs.validate-release.result == 'success'
+          && needs.pack-and-validate.result == 'success'
+          && needs.verify-docs-build.result == 'success'
+          && needs.aot-smoke.result == 'success'
+          && (needs.publish-nuget.result == 'success'
+              || (needs.publish-nuget.result == 'skipped'
+                  && needs.pack-and-validate.outputs.has-packages != 'true')) }}
     permissions:
       contents: write  # Required by docfx.yaml to push to gh-pages branch
     # GitHub's `$/` self-repository syntax is preferred here, but actionlint
@@ -928,6 +943,10 @@ jobs:
     uses: ./.github/workflows/docfx.yaml  # zizmor: ignore[self-repository]
     with:
       version: ${{ github.event.release.tag_name }}
+      # A prerelease gets its own versions/<tag>/ folder but does not replace the site root
+      # and versions/latest/. Both signs count: the release's prerelease flag, and a SemVer
+      # prerelease suffix in the tag.
+      deploy_as_latest: ${{ !github.event.release.prerelease && !contains(github.event.release.tag_name, '-') }}
 
   # Attach NuGet packages and coverage report to the GitHub Release page
   update-release-artifacts:
