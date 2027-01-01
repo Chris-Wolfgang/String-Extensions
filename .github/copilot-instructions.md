@@ -68,8 +68,9 @@ label. See `changelog/unreleased/README.md`.
 
 ## Protected files
 
-`.github/workflows/*`, `.editorconfig`, `*.globalconfig`, `*.ruleset`, `*.DotSettings`, `Directory.Build.props`,
-`Directory.Build.targets`, `BannedSymbols.txt`, `coverlet.runsettings`, `.config/dotnet-tools.json`, `.gitleaks.toml`,
-`.github/license-audit/*.json` and the CI scripts listed in `docs/WORKFLOW_SECURITY.md` must change in a PR of their
-own; `protected-files.yaml` fails a PR that mixes them with other changes. `docs/WORKFLOW_SECURITY.md` is the
+`.github/workflows/*`, `.editorconfig`, `*.globalconfig`, `*.ruleset`, `*.DotSettings`, and in any folder
+`Directory.Build.props`, `Directory.Build.targets`, `Directory.Packages.props`, `NuGet.config`, `BannedSymbols.txt`,
+`coverlet.runsettings`, `stryker-config.json` and `global.json`; also `.semgrepignore`, `.config/dotnet-tools.json`,
+`.gitleaks.toml`, `.github/dependabot.yml`, `.github/requirements/*`, `.github/license-audit/*.json` and the CI
+scripts listed in `docs/WORKFLOW_SECURITY.md`. They must change in a PR of their own; `protected-files.yaml` fails a PR that mixes them with other changes. `docs/WORKFLOW_SECURITY.md` is the
 authoritative list.
