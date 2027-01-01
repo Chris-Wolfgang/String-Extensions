@@ -7,7 +7,7 @@ This guide explains how to configure a repository to use the standard `release.y
 The release workflow triggers when you **publish a GitHub Release** and implements a comprehensive validation and automatic deployment process that:
 - ✅ Checks the release tag matches a `<Version>` (or `<PackageVersion>`) declared in `src/`
 - ✅ Tests all target frameworks per test project on Windows
-- ✅ Enforces the coverage gates (90 % line coverage for `src/`, 100 % for `tests/`)
+- ✅ Enforces the coverage gates (line coverage per assembly: `CODECOV_MINIMUM` for `src/`, `CODECOV_TEST_MINIMUM` for `tests/`, both set at the top of `release.yaml`)
 - ✅ Validates NuGet package integrity with smoke tests and generates a CycloneDX SBOM
 - ✅ Builds the DocFX documentation before publishing, so a docs failure blocks the package
 - ✅ Records a SLSA build-provenance attestation for every package (`gh attestation verify`)
@@ -40,7 +40,7 @@ The workflow authenticates to NuGet.org with a short-lived token minted from the
 
 **Location:** Settings → Rules → Rulesets (or Settings → Branches → main)
 
-> **Note:** [repo-template](https://github.com/Chris-Wolfgang/repo-template) provides `scripts/Setup-BranchRuleset.ps1`, which creates the ruleset interactively (option `[1]` for single-developer mode, `[2]` for multi-developer mode) with the required checks below already listed; this repository does not carry a copy. `scripts/Fix-BranchRuleset.ps1` (present here) replaces the ruleset when a check name changes upstream (delete + recreate via Setup-BranchRuleset.ps1; it does not patch in place). The [repository baseline](https://github.com/Chris-Wolfgang/repo-template/blob/main/docs/repository-baseline.md) (items 9 and 10) is the audited standard.
+> **Note:** [repo-template](https://github.com/Chris-Wolfgang/repo-template) provides `scripts/Setup-BranchRuleset.ps1`, which creates the ruleset interactively (option `[1]` for single-developer mode, `[2]` for multi-developer mode) with the required checks below already listed; this repository does not carry a copy, nor `scripts/Fix-BranchRuleset.ps1`, which needs it. The [repository baseline](https://github.com/Chris-Wolfgang/repo-template/blob/main/docs/repository-baseline.md) (items 9 and 10) is the audited standard.
 
 Ensure the following settings are enabled:
 
@@ -88,7 +88,7 @@ Ensure the following settings are enabled:
 1. **validate-release** (3-10 minutes, Windows)
    - Checks the tag against the `<Version>` / `<PackageVersion>` values found in `src/`
    - Runs every target framework of every test project with coverage
-   - Enforces the coverage gates (90 % `src/`, 100 % `tests/`) and uploads the report
+   - Enforces the coverage gates (`CODECOV_MINIMUM` and `CODECOV_TEST_MINIMUM`) and uploads the report
 
 2. **pack-and-validate** (2-5 minutes, Windows)
    - Generates `THIRD-PARTY-NOTICES.md` per src project (`scripts/third-party-notices.ps1`: the package's transitive NuGet closure, build-time-only packages omitted) into `obj/`, which `Directory.Build.props` packs into the package root
@@ -99,14 +99,16 @@ Ensure the following settings are enabled:
 3. **verify-docs-build** (Windows) — skipped when there is no `docfx_project/docfx.json`
    - Builds the DocFX site without deploying, so a docs error blocks the package instead of landing after it
 
-4. **publish-nuget** (1-2 minutes, Windows) — only when packages were produced
+4. **aot-smoke** — calls `aot-smoke.yaml`: publishes every `PublishAot` project as a native binary from the tagged commit and runs it, on linux-x64 and linux-arm64. A failure blocks the package
+
+5. **publish-nuget** (1-2 minutes, Windows) — only when packages were produced, and only after `verify-docs-build` and `aot-smoke` passed
    - `actions/attest-build-provenance` signs a SLSA provenance attestation for each `.nupkg` (recorded under the repo's Attestations; verify with `gh attestation verify <pkg>.nupkg --repo <owner>/<repo> --signer-workflow <owner>/<repo>/.github/workflows/release.yaml`)
    - `NuGet/login` mints a short-lived key via OIDC trusted publishing
    - `dotnet nuget push --skip-duplicate` for every `.nupkg`
 
-5. **trigger-docs** — calls `docfx.yaml` to build and deploy the versioned docs to `gh-pages`
+6. **trigger-docs** — after the package is published, calls `docfx.yaml` to build and deploy the versioned docs to `gh-pages`. A release that fails before or during publishing deploys no docs. A prerelease is deployed to `versions/<tag>/` only: it does not replace the site root or `versions/latest/`, and is not added to the version picker
 
-6. **update-release-artifacts** — attaches the `.nupkg` / `.snupkg` / `.bom.json` files and the zipped coverage report to the GitHub Release with `gh release upload`
+7. **update-release-artifacts** — attaches the `.nupkg` / `.snupkg` / `.bom.json` files and the zipped coverage report to the GitHub Release with `gh release upload`
 
 ### Monitoring the Workflow
 
@@ -149,7 +151,7 @@ Ensure the following settings are enabled:
 **Problem:** The workflow fails at "Verify coverage threshold".
 
 **Solution:**
-1. Review the `CoverageReport/Summary.txt` artifact — the gate is per assembly: 90 % for `src/`, 100 % for `tests/` (test code that never runs is dead code)
+1. Review the `CoverageReport/Summary.txt` artifact — the gate is per assembly: `CODECOV_MINIMUM` for `src/`, `CODECOV_TEST_MINIMUM` for `tests/`, both set at the top of `release.yaml` (test code that never runs is dead code)
 2. Add tests for the uncovered paths, or delete unreachable test helpers
 3. Ensure tests actually run on every framework — a framework with zero tests fails on its own
 4. Push the fix, then re-publish the release (or re-run the workflow from the Actions tab)
@@ -200,7 +202,7 @@ Before publishing a production GitHub Release (for example `v1.0.0`):
 │  • Tag == a <Version> / <PackageVersion> under src/           │
 │  • Restore & Build (Release)                                 │
 │  • Test every TFM of every test project, with coverage       │
-│  • Coverage gates: 90 % src, 100 % tests                     │
+│  • Coverage gates for src and tests                          │
 └──────────────────────────────────────────────────────────────┘
                             │
                             ▼ (only if tests pass)
@@ -213,16 +215,22 @@ Before publishing a production GitHub Release (for example `v1.0.0`):
               │                                  │
               ▼                                  ▼
 ┌────────────────────────────┐    ┌────────────────────────────┐
-│  verify-docs-build         │    │  trigger-docs → docfx.yaml │
+│  verify-docs-build         │    │  aot-smoke → aot-smoke.yaml│
 │  DocFX build, no deploy    │    │  (after validate-release)  │
-└────────────────────────────┘    │  versioned deploy to       │
-              │                   │  gh-pages                  │
-              ▼ (only if docs build)└──────────────────────────┘
+└────────────────────────────┘    │  native publish and run    │
+              │                   └────────────────────────────┘
+              ▼ (only if both pass)              │
 ┌──────────────────────────────────────────────────────────────┐
 │  publish-nuget (Windows)                                     │
 │  • SLSA build-provenance attestation per .nupkg              │
 │  • NuGet/login (OIDC trusted publishing)                     │
 │  • dotnet nuget push --skip-duplicate                        │
+└──────────────────────────────────────────────────────────────┘
+                            │
+                            ▼ (only if published)
+┌──────────────────────────────────────────────────────────────┐
+│  trigger-docs → docfx.yaml                                   │
+│  versioned deploy to gh-pages; a prerelease is not latest    │
 └──────────────────────────────────────────────────────────────┘
                             │
                             ▼

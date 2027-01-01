@@ -227,7 +227,7 @@ public class ToSnakeCaseTests
     [InlineData("a \uD800\uDD07", "a_\uD800\uDD07")]
     public void ToSnakeCase_when_the_string_has_a_number_that_is_not_a_digit_keeps_it(string input, string expected)
     {
-        // A superscript two, a fraction, the ideographic zero, and AEGEAN N\uMBER ONE (\u+10107, the
+        // A superscript two, a fraction, the ideographic zero, and AEGEAN NUMBER ONE (U+10107, the
         // pair D800 DD07) are numbers, not decimal digits.
         Assert.Equal(expected, input.ToSnakeCase());
     }
