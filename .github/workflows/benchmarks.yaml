@@ -44,8 +44,11 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
+          # global.json requires the .NET 10 SDK to compile; the net8.0 benchmarks need the
+          # .NET 8 runtime to run. Same list as pr-benchmarks.yaml.
           dotnet-version: |
             8.0.x
+            10.0.x
 
       - name: Restore
         run: dotnet restore benchmarks/Wolfgang.Extensions.String.Benchmarks/Wolfgang.Extensions.String.Benchmarks.csproj
@@ -86,7 +89,7 @@ jobs:
           echo "report=benchmarks/Wolfgang.Extensions.String.Benchmarks/benchmarks-result.json" >> "$GITHUB_OUTPUT"
 
       - name: Publish chart to gh-pages
-        # Pinned to v1.22.1 commit per repo convention (third-party actions
+        # Pinned to a commit per repo convention (third-party actions
         # publishing to gh-pages are pinned by SHA, not mutable tag).
         uses: benchmark-action/github-action-benchmark@4322e5726e6334590d251fc4f92bec0efafc45dc # v1.22.2
         with:
