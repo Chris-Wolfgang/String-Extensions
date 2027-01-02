@@ -76,7 +76,8 @@
 <ul>
 <li><strong>Substring helpers:</strong> <code>Left</code> and <code>Right</code> return the first or last N characters. They clamp the length (a string shorter than N is returned unchanged) and return <code>null</code> for a <code>null</code> input.</li>
 <li><strong>Center padding:</strong> <code>PadCenter</code> centers a string within a total width, padding both sides with spaces or a character you choose. When the padding is uneven, the extra character goes on the right.</li>
-<li><strong>Case conversions:</strong> <code>ToCamelCase</code>, <code>ToKebabCase</code>, <code>ToPascalCase</code>, <code>ToSnakeCase</code> and <code>ToTitleCase</code>.</li>
+<li><strong>Case conversions:</strong> <code>ToCamelCase</code>, <code>ToKebabCase</code>, <code>ToPascalCase</code>, <code>ToSnakeCase</code> and <code>ToTitleCase</code>. All but <code>ToTitleCase</code> have an overload that takes your own word rules (<code>CaseConversionOptions</code>).</li>
+<li><strong>Word splitting:</strong> <code>SplitWords</code> returns the words the case conversions find in a string.</li>
 </ul>
 <p>The package is published on NuGet as <a href="https://www.nuget.org/packages/Wolfgang.Extensions.String"><code>Wolfgang.Extensions.String</code></a> and targets .NET Framework 4.6.2, .NET Standard 2.0, .NET 8.0 and .NET 10.0.</p>
 <h2 id="behaviour-worth-knowing">Behaviour worth knowing</h2>
@@ -103,7 +104,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.0/docfx_project/docs/introduction.md/#L1" class="contribution-link">Edit this page</a>
+                    <a href="https://github.com/Chris-Wolfgang/String-Extensions/blob/v0.3.1/docfx_project/docs/introduction.md/#L1" class="contribution-link">Edit this page</a>
                   </li>
                 </ul>
               </div>

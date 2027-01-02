@@ -1,23 +1,23 @@
 Summary
-  Generated on: 12/7/2026 - 4:55:02 PM
-  Coverage date: 12/7/2026 - 4:54:56 PM - 12/7/2026 - 4:55:00 PM
+  Generated on: 1/2/2027 - 4:04:49 AM
+  Coverage date: 1/2/2027 - 4:04:44 AM - 1/2/2027 - 4:04:47 AM
   Parser: MultiReport (4x Cobertura)
   Assemblies: 5
-  Classes: 25
+  Classes: 26
   Files: 22
   Line coverage: 100%
-  Covered lines: 1232
+  Covered lines: 1340
   Uncovered lines: 0
-  Coverable lines: 1232
-  Total lines: 4751
-  Branch coverage: 87.7% (328 of 374)
-  Covered branches: 328
-  Total branches: 374
-  Method coverage: 100% (289 of 289)
-  Full method coverage: 100% (289 of 289)
-  Covered methods: 289
-  Fully covered methods: 289
-  Total methods: 289
+  Coverable lines: 1340
+  Total lines: 4972
+  Branch coverage: 87.7% (337 of 384)
+  Covered branches: 337
+  Total branches: 384
+  Method coverage: 100% (300 of 300)
+  Full method coverage: 100% (300 of 300)
+  Covered methods: 300
+  Fully covered methods: 300
+  Total methods: 300
 
 Wolfgang.Extensions.String                                                      100%
   Wolfgang.Extensions.String.CaseConversionOptions                              100%
@@ -29,6 +29,7 @@ Wolfgang.Extensions.String.Tests.DocExamples                                    
   Wolfgang.Extensions.String.Tests.DocExamples.DocExampleInfrastructureTests    100%
   Wolfgang.Extensions.String.Tests.DocExamples.DocExampleRotTests               100%
   Wolfgang.Extensions.String.Tests.DocExamples.DocExampleSource                 100%
+  Wolfgang.Extensions.String.Tests.DocExamples.GeneratedDocumentation           100%
   Wolfgang.Extensions.String.Tests.DocExamples.PackageReadmeTests               100%
 
 Wolfgang.Extensions.String.Tests.Fuzz                                           100%
