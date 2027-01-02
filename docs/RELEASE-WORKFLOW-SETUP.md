@@ -78,10 +78,16 @@ Ensure the following settings are enabled:
    pwsh ./scripts/changelog.ps1 assemble -Version X.Y.Z
    ```
    Set `<Version>X.Y.Z</Version>` in the `src/` csproj(s) to the same value — `validate-release` fails unless the tag matches a `<Version>` or `<PackageVersion>` found under `src/` — and merge that PR.
-3. Go to the repository's **Releases** page → **Draft a new release**.
-4. Create the tag `vX.Y.Z` targeting `main`, add a title and the release notes (the new CHANGELOG section is a good body).
-5. For a test run, tick **Set as a pre-release**. The tag still has to match the csproj: set `<Version>0.0.1-test</Version>` and tag `v0.0.1-test`, or the run stops at the version check.
-6. Click **Publish release**. The workflow triggers on `release: published`.
+3. Start the release by **pushing the tag**. The workflow runs on `push: tags: ['v*']`, attaches the assets to a draft release, and publishes the release itself. Pick one:
+   - **Tag only:** the workflow creates the release, titled with the tag, with GitHub's generated notes.
+     ```powershell
+     git fetch origin
+     git tag vX.Y.Z origin/main
+     git push origin vX.Y.Z
+     ```
+   - **Your own title and notes:** on the **Releases** page choose **Draft a new release**, enter the tag name `vX.Y.Z` with target `main`, write the title and notes (the new CHANGELOG section is a good body) and click **Save draft**. Then push the tag as above. The workflow finds the draft by its tag, adds the assets, appends the generated notes and publishes it.
+4. **Never click Publish release.** Releases here are immutable once published, so a release published by hand can take no assets. The workflow's first step fails such a run before anything is built; delete that release and its tag, then start again from step 3.
+5. A tag with a `-` in it (`v1.2.0-beta.1`) is published as a pre-release and its docs do not replace the site root. For a test run the tag still has to match the csproj: set `<Version>0.0.1-test</Version>` and tag `v0.0.1-test`, or the run stops at the version check.
 
 ### Expected Workflow Behavior
 
@@ -108,7 +114,7 @@ Ensure the following settings are enabled:
 
 6. **trigger-docs** — after the package is published, calls `docfx.yaml` to build and deploy the versioned docs to `gh-pages`. A release that fails before or during publishing deploys no docs. A prerelease is deployed to `versions/<tag>/` only: it does not replace the site root or `versions/latest/`, and is not added to the version picker
 
-7. **update-release-artifacts** — attaches the `.nupkg` / `.snupkg` / `.bom.json` files and the zipped coverage report to the GitHub Release with `gh release upload`
+7. **update-release-artifacts** — attaches the `.nupkg` / `.snupkg` / `.bom.json` files, the build manifests and the zipped coverage report to a **draft** release (the one saved in the UI, or one it creates), then publishes it and reports whether the release is immutable
 
 ### Monitoring the Workflow
 
@@ -168,9 +174,9 @@ Ensure the following settings are enabled:
 
 ### Assets Not Attached to the Release
 
-**Problem:** `update-release-artifacts` fails uploading to the release.
+**Problem:** `update-release-artifacts` fails with "Release 'vX.Y.Z' is already published", or the run stops at "Refuse releases published directly in the UI".
 
-**Solution:** A release marked **immutable** rejects asset uploads after it is published. Leave the immutable option off for now; the canonical draft-then-publish flow for immutable releases is tracked in repo-template#340.
+**Solution:** The release was published by hand. An immutable release rejects asset uploads once it is published, so the workflow attaches the assets to a draft and publishes it itself. Delete the hand-published release and its tag, then cut the release by pushing the tag (see [Cutting a Release](#cutting-a-release)). Immutable releases is a repository setting: **Settings → General → Releases**.
 
 ## Production Release Checklist
 
